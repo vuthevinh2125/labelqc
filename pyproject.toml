@@ -7,7 +7,7 @@ name = "labelqc"
 version = "0.2.0"
 description = "Quality checks and annotator agreement for bounding-box, tracking and 3D cuboid labels"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Vu The Vinh" }]
 dependencies = []
 

@@ -4,7 +4,7 @@
 
 Quality checks for labeled data: 2D boxes (COCO), video tracks (MOT) and 3D cuboids
 (KITTI), plus agreement between annotators and experiments on model-assisted labeling.
-The core needs only Python 3.9+; numpy, OpenCV and Ultralytics are optional extras.
+The core needs only Python 3.10+; numpy, OpenCV and Ultralytics are optional extras.
 
 Built as a personal practice project alongside data-labeling training: it automates
 the QC steps of a labeling workflow (error checks, gold-set comparison,
@@ -212,7 +212,7 @@ python -m pytest -q
 The tests check IoU and matching, that every injected error is detected, that a clean
 file has no annotation errors, that a noisier annotator scores lower against gold, YOLO
 conversion, aligning Label Studio exports by file name, tracking checks and cuboid
-geometry. GitHub Actions runs them on Python 3.9, 3.11 and 3.13.
+geometry. GitHub Actions runs them on Python 3.10, 3.12 and 3.13.
 
 ## Roadmap
 

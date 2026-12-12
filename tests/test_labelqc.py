@@ -68,3 +68,27 @@ def test_noisier_annotator_agrees_less_with_gold():
     fa = compare(CocoDataset(gold), CocoDataset(a))["summary"]["f1_agreement"]
     fb = compare(CocoDataset(gold), CocoDataset(b))["summary"]["f1_agreement"]
     assert fa > fb
+
+
+def test_yolo_to_coco(tmp_path):
+    import struct
+    import zlib
+    from labelqc.yolo import yolo_to_coco
+
+    def png(path, w, h):
+        def chunk(t, d):
+            return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+        raw = b"".join(b"\x00" + b"\x00" * w for _ in range(h))
+        path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0))
+                         + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+    (tmp_path / "img").mkdir()
+    (tmp_path / "lbl").mkdir()
+    png(tmp_path / "img" / "a.png", 200, 100)
+    png(tmp_path / "img" / "b.png", 50, 50)
+    (tmp_path / "lbl" / "a.txt").write_text("1 0.5 0.5 0.5 0.4\n")
+    d = yolo_to_coco(str(tmp_path / "img"), str(tmp_path / "lbl"), ["car", "person"])
+    assert [i["width"] for i in d["images"]] == [200, 50]
+    assert len(d["annotations"]) == 1
+    a = d["annotations"][0]
+    assert a["category_id"] == 1 and a["bbox"] == [50.0, 30.0, 100.0, 40.0]

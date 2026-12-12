@@ -40,7 +40,22 @@ def main(argv=None):
     a.add_argument("--iou", type=float, default=0.5)
     a.add_argument("--out")
 
+    v = sub.add_parser("convert", help="convert YOLO .txt labels to a COCO JSON file")
+    v.add_argument("images_dir")
+    v.add_argument("labels_dir")
+    v.add_argument("--names", required=True, help="text file with one class name per line, in class-id order")
+    v.add_argument("--out", required=True, help="output COCO JSON path")
+
     args = p.parse_args(argv)
+    if args.cmd == "convert":
+        from .yolo import yolo_to_coco
+        with open(args.names, encoding="utf-8") as f:
+            names = [line.strip() for line in f if line.strip()]
+        data = yolo_to_coco(args.images_dir, args.labels_dir, names)
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1, ensure_ascii=False)
+        print(f"Wrote {args.out}: {len(data['images'])} images, {len(data['annotations'])} boxes")
+        return 0
     if args.cmd == "check":
         ds = CocoDataset.load(args.file)
         res = run_checks(ds, {"min_box_side": args.min_box_side, "duplicate_iou": args.duplicate_iou})

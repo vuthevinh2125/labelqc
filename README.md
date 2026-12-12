@@ -36,6 +36,12 @@ python -m labelqc check annotations.json --out report
 python -m labelqc agree annotator_a.json annotator_b.json --iou 0.5 --out agreement
 ```
 
+YOLO-format labels (one `.txt` per image) can be converted first:
+
+```bash
+python -m labelqc convert images/ labels/ --names classes.txt --out annotations.json
+```
+
 Each command writes `report.md` (readable) and `report.json` (for scripts).
 Without `--out` it prints Markdown to the terminal.
 
@@ -53,6 +59,55 @@ python -m labelqc agree examples/gold.json examples/annotator_b.json
 injected on purpose. The numbers it produces only demonstrate the tool; they are not
 results on real data.
 
+## Real-data experiment: human labels vs model pre-labels (COCO128)
+
+Many labeling teams pre-label images with a model and have people correct them
+(human-in-the-loop). This experiment measures how much of the human work such
+pre-labels would cover, using real data.
+
+- **Data:** COCO128, the first 128 images of COCO train2017 with the original human labels
+  (929 boxes, 80 classes), as packaged by Ultralytics.
+- **Pre-labels:** YOLO11n (pretrained on COCO), run on CPU.
+- **Matching:** IoU ≥ 0.5 and the class must match.
+- **Caveat:** YOLO11n was trained on COCO train2017, which includes these images, so these
+  numbers are optimistic compared with new images.
+
+Reproduce: `pip install ultralytics`, download
+[coco128.zip](https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128.zip), then
+`python experiments/coco128_prelabel.py path/to/coco128`. Full reports are in
+[`experiments/results/`](experiments/results/).
+
+**1. Checks on the human labels.** 7 issues: 4 tiny boxes (shortest side under 4 px, e.g.
+1.8 × 1.9 px), 2 images with no labels, and strong class imbalance (`person` has 254 boxes;
+9 of the 80 classes have none).
+
+**2. Pre-labels vs human labels, by confidence threshold**
+
+| conf ≥ | pre-label boxes | agreed | precision | recall | F1 | mean IoU |
+|---|---|---|---|---|---|---|
+| 0.10 | 985 | 570 | 0.579 | 0.614 | 0.596 | 0.842 |
+| 0.25 | 608 | 471 | 0.775 | 0.507 | 0.613 | 0.867 |
+| 0.40 | 459 | 406 | 0.885 | 0.437 | 0.585 | 0.881 |
+| 0.50 | 380 | 355 | 0.934 | 0.382 | 0.542 | 0.894 |
+| 0.70 | 245 | 237 | 0.967 | 0.255 | 0.404 | 0.915 |
+
+**3. Recall by object size at conf ≥ 0.25** (COCO buckets: small < 32², medium < 96² px)
+
+| size | human boxes | found | recall |
+|---|---|---|---|
+| small | 337 | 66 | 0.196 |
+| medium | 281 | 153 | 0.544 |
+| large | 311 | 252 | 0.810 |
+
+**What this shows**
+
+- Raising the threshold trades recall for precision: at 0.5, 93% of pre-labels are correct
+  but they cover only 38% of the human boxes. F1 peaks around 0.25.
+- Missed boxes are mostly small objects (20% recall vs 81% for large), so human review time
+  should go to small objects first.
+- At conf ≥ 0.25, 18 matched boxes had the wrong class (e.g. teddy bear → dog, truck → car):
+  class review is still needed even when the box is right.
+
 ## Tests
 
 ```bash
@@ -64,7 +119,8 @@ file has no annotation errors, and that a noisier annotator scores lower against
 
 ## Roadmap
 
-- [ ] Run on a real labeled subset (e.g. a COCO or own-photo subset labeled in CVAT) and record the results here
+- [x] Run on real labels (COCO128, see above)
+- [ ] Inter-annotator agreement on images labeled by two people in CVAT / Label Studio
 - [ ] Polygon / segmentation masks
 - [ ] Draw flagged boxes on images for visual review
 - [ ] 3D cuboid checks (LiDAR)

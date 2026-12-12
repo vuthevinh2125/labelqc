@@ -1,0 +1,148 @@
+{
+  "summary": {
+    "shared_images": 40,
+    "boxes_a": 162,
+    "boxes_b": 150,
+    "agreed": 142,
+    "class_mismatch": 7,
+    "precision_b_vs_a": 0.9467,
+    "recall_b_vs_a": 0.8765,
+    "f1_agreement": 0.9103,
+    "mean_iou_agreed": 0.7957,
+    "iou_threshold": 0.5
+  },
+  "confusion": [
+    {
+      "a": "car",
+      "b": "car",
+      "count": 70
+    },
+    {
+      "a": "car",
+      "b": "motorbike",
+      "count": 2
+    },
+    {
+      "a": "car",
+      "b": "truck",
+      "count": 1
+    },
+    {
+      "a": "motorbike",
+      "b": "car",
+      "count": 1
+    },
+    {
+      "a": "motorbike",
+      "b": "motorbike",
+      "count": 23
+    },
+    {
+      "a": "motorbike",
+      "b": "pedestrian",
+      "count": 1
+    },
+    {
+      "a": "pedestrian",
+      "b": "motorbike",
+      "count": 1
+    },
+    {
+      "a": "pedestrian",
+      "b": "pedestrian",
+      "count": 37
+    },
+    {
+      "a": "truck",
+      "b": "motorbike",
+      "count": 1
+    },
+    {
+      "a": "truck",
+      "b": "truck",
+      "count": 12
+    }
+  ],
+  "worst_images": [
+    {
+      "image_id": 3,
+      "a": 6,
+      "b": 6,
+      "agreed": 5,
+      "only_a": 0,
+      "only_b": 0
+    },
+    {
+      "image_id": 9,
+      "a": 6,
+      "b": 6,
+      "agreed": 5,
+      "only_a": 0,
+      "only_b": 0
+    },
+    {
+      "image_id": 14,
+      "a": 6,
+      "b": 6,
+      "agreed": 5,
+      "only_a": 1,
+      "only_b": 1
+    },
+    {
+      "image_id": 27,
+      "a": 6,
+      "b": 6,
+      "agreed": 5,
+      "only_a": 0,
+      "only_b": 0
+    },
+    {
+      "image_id": 29,
+      "a": 5,
+      "b": 5,
+      "agreed": 3,
+      "only_a": 0,
+      "only_b": 0
+    },
+    {
+      "image_id": 36,
+      "a": 6,
+      "b": 6,
+      "agreed": 5,
+      "only_a": 0,
+      "only_b": 0
+    },
+    {
+      "image_id": 22,
+      "a": 6,
+      "b": 6,
+      "agreed": 6,
+      "only_a": 0,
+      "only_b": 0
+    },
+    {
+      "image_id": 28,
+      "a": 5,
+      "b": 5,
+      "agreed": 4,
+      "only_a": 0,
+      "only_b": 0
+    },
+    {
+      "image_id": 30,
+      "a": 6,
+      "b": 5,
+      "agreed": 5,
+      "only_a": 1,
+      "only_b": 0
+    },
+    {
+      "image_id": 8,
+      "a": 5,
+      "b": 5,
+      "agreed": 5,
+      "only_a": 0,
+      "only_b": 0
+    }
+  ]
+}

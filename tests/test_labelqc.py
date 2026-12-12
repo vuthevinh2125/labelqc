@@ -1,0 +1,70 @@
+import os
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "examples"))
+
+from labelqc.agreement import compare  # noqa: E402
+from labelqc.checks import run_checks  # noqa: E402
+from labelqc.coco import CocoDataset  # noqa: E402
+from labelqc.geometry import greedy_match, iou  # noqa: E402
+import make_demo  # noqa: E402
+
+
+def test_iou_basics():
+    assert iou([0, 0, 10, 10], [0, 0, 10, 10]) == 1.0
+    assert iou([0, 0, 10, 10], [20, 20, 5, 5]) == 0.0
+    assert iou([0, 0, 10, 10], [5, 0, 10, 10]) == pytest.approx(50 / 150)
+    assert iou([0, 0, 0, 10], [0, 0, 10, 10]) == 0.0
+
+
+def test_greedy_match_is_one_to_one():
+    a = [[0, 0, 10, 10], [100, 100, 10, 10]]
+    b = [[1, 1, 10, 10], [0, 0, 10, 10]]
+    matches, ua, ub = greedy_match(a, b)
+    assert len(matches) == 1 and matches[0][:2] == (0, 1)
+    assert ua == [1] and ub == [0]
+
+
+def test_every_injected_error_is_found():
+    gold, a, _, injected = make_demo.build()
+    res = run_checks(CocoDataset(a))
+    found = {}
+    for issue in res["issues"]:
+        key = issue["image_id"] if issue["type"] == "unlabeled_image" else issue["annotation_id"]
+        found.setdefault(issue["type"], set()).add(key)
+    for kind, ids in injected.items():
+        assert set(ids) <= found.get(kind, set()), f"{kind} not detected"
+
+
+def test_clean_gold_has_no_annotation_errors():
+    gold, _, _, _ = make_demo.build()
+    res = run_checks(CocoDataset(gold))
+    bad = {"out_of_bounds", "non_positive_size", "unknown_category", "missing_image", "malformed_bbox"}
+    assert not [i for i in res["issues"] if i["type"] in bad]
+
+
+def test_identical_files_agree_fully():
+    gold, _, _, _ = make_demo.build()
+    res = compare(CocoDataset(gold), CocoDataset(gold))
+    assert res["summary"]["f1_agreement"] == 1.0
+    assert res["summary"]["mean_iou_agreed"] == 1.0
+
+
+def test_class_swap_counts_as_mismatch():
+    base = {"images": [{"id": 1, "width": 100, "height": 100}],
+            "categories": [{"id": 1, "name": "car"}, {"id": 2, "name": "truck"}]}
+    a = CocoDataset({**base, "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [0, 0, 50, 50]}]})
+    b = CocoDataset({**base, "annotations": [{"id": 1, "image_id": 1, "category_id": 2, "bbox": [0, 0, 50, 50]}]})
+    s = compare(a, b)["summary"]
+    assert s["agreed"] == 0 and s["class_mismatch"] == 1 and s["f1_agreement"] == 0.0
+
+
+def test_noisier_annotator_agrees_less_with_gold():
+    gold, a, b, _ = make_demo.build()
+    fa = compare(CocoDataset(gold), CocoDataset(a))["summary"]["f1_agreement"]
+    fb = compare(CocoDataset(gold), CocoDataset(b))["summary"]["f1_agreement"]
+    assert fa > fb

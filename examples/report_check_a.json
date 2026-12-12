@@ -1,0 +1,80 @@
+{
+  "summary": {
+    "images": 40,
+    "annotations": 160,
+    "issues": 9,
+    "issues_by_type": {
+      "out_of_bounds": 3,
+      "non_positive_size": 1,
+      "tiny_box": 1,
+      "unknown_category": 1,
+      "missing_image": 1,
+      "duplicate": 1,
+      "unlabeled_image": 1
+    },
+    "class_counts": {
+      "car": 80,
+      "pedestrian": 41,
+      "<unknown:99>": 1,
+      "truck": 13,
+      "motorbike": 25
+    },
+    "imbalance_ratio": 6.15
+  },
+  "issues": [
+    {
+      "type": "out_of_bounds",
+      "annotation_id": 1,
+      "image_id": 1,
+      "detail": "bbox=[1200, 100, 150, 80], image=1280x720"
+    },
+    {
+      "type": "non_positive_size",
+      "annotation_id": 2,
+      "image_id": 1,
+      "detail": "w=0, h=50"
+    },
+    {
+      "type": "tiny_box",
+      "annotation_id": 3,
+      "image_id": 2,
+      "detail": "w=2, h=40"
+    },
+    {
+      "type": "unknown_category",
+      "annotation_id": 4,
+      "image_id": 2,
+      "detail": "category_id 99"
+    },
+    {
+      "type": "out_of_bounds",
+      "annotation_id": 126,
+      "image_id": 32,
+      "detail": "bbox=[1105, 496, 176, 198], image=1280x720"
+    },
+    {
+      "type": "out_of_bounds",
+      "annotation_id": 150,
+      "image_id": 37,
+      "detail": "bbox=[881, 602, 263, 119], image=1280x720"
+    },
+    {
+      "type": "missing_image",
+      "annotation_id": 164,
+      "image_id": 9999,
+      "detail": "image_id 9999 not in images"
+    },
+    {
+      "type": "duplicate",
+      "annotation_id": 163,
+      "image_id": 4,
+      "detail": "IoU 1.00 with annotation 11"
+    },
+    {
+      "type": "unlabeled_image",
+      "annotation_id": null,
+      "image_id": 40,
+      "detail": ""
+    }
+  ]
+}

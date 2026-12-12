@@ -92,3 +92,19 @@ def test_yolo_to_coco(tmp_path):
     assert len(d["annotations"]) == 1
     a = d["annotations"][0]
     assert a["category_id"] == 1 and a["bbox"] == [50.0, 30.0, 100.0, 40.0]
+
+
+def test_align_to_matches_by_file_name():
+    from labelqc.coco import align_to
+    ref = CocoDataset({"images": [{"id": 1, "file_name": "000000000009.jpg", "width": 100, "height": 100}],
+                       "categories": [{"id": 0, "name": "person"}], "annotations": []})
+    other = CocoDataset({
+        "images": [{"id": 7, "file_name": "images/1a2b3c4d-000000000009.jpg", "width": 100, "height": 100},
+                   {"id": 8, "file_name": "images/deadbeef-other.jpg", "width": 100, "height": 100}],
+        "categories": [{"id": 0, "name": "car"}, {"id": 1, "name": "person"}],
+        "annotations": [{"id": 1, "image_id": 7, "category_id": 1, "bbox": [0, 0, 10, 10]},
+                        {"id": 2, "image_id": 7, "category_id": 0, "bbox": [0, 0, 10, 10]},
+                        {"id": 3, "image_id": 8, "category_id": 1, "bbox": [0, 0, 10, 10]}]})
+    out = align_to(ref, other, keep_classes={"person"})
+    assert list(out.images) == [1]
+    assert [(a["image_id"], out.category_name(a["category_id"])) for a in out.annotations] == [(1, "person")]

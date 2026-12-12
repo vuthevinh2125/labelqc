@@ -121,6 +121,7 @@ file has no annotation errors, and that a noisier annotator scores lower against
 
 - [x] Run on real labels (COCO128, see above)
 - [ ] Inter-annotator agreement on images labeled by two people in CVAT / Label Studio
+  (labeling pack and analysis ready: `experiments/make_labeling_pack.py`, `experiments/labeling_pack/`, `experiments/two_annotators.py`; the labeling itself has not been done yet)
 - [ ] Polygon / segmentation masks
 - [ ] Draw flagged boxes on images for visual review
 - [ ] 3D cuboid checks (LiDAR)

@@ -1,0 +1,12 @@
+<View>
+  <Header value="Vẽ box quanh MỌI người và phương tiện nhìn thấy được. Xem GUIDELINE.md."/>
+  <Image name="image" value="$image" zoom="true" zoomControl="true"/>
+  <RectangleLabels name="label" toName="image">
+    <Label value="person" background="#e6194b"/>
+    <Label value="bicycle" background="#3cb44b"/>
+    <Label value="car" background="#4363d8"/>
+    <Label value="motorcycle" background="#f58231"/>
+    <Label value="bus" background="#911eb4"/>
+    <Label value="truck" background="#42d4f4"/>
+  </RectangleLabels>
+</View>

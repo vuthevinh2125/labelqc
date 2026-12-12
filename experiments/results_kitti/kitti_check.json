@@ -1,0 +1,102 @@
+{
+ "frames": [
+  "000000",
+  "000001",
+  "000002"
+ ],
+ "clean": {
+  "issues": [],
+  "stats": [
+   {
+    "object": 0,
+    "class": "Pedestrian",
+    "distance_m": 8.6,
+    "iou_2d_3d": 0.889,
+    "lidar_points": 376,
+    "ground_offset_m": 0.06,
+    "frame": "000000"
+   },
+   {
+    "object": 0,
+    "class": "Truck",
+    "distance_m": 69.4,
+    "iou_2d_3d": 0.938,
+    "lidar_points": 70,
+    "frame": "000001"
+   },
+   {
+    "object": 1,
+    "class": "Car",
+    "distance_m": 60.8,
+    "iou_2d_3d": 0.981,
+    "lidar_points": 9,
+    "ground_offset_m": -0.06,
+    "frame": "000001"
+   },
+   {
+    "object": 2,
+    "class": "Cyclist",
+    "distance_m": 46.1,
+    "iou_2d_3d": 0.96,
+    "lidar_points": 18,
+    "ground_offset_m": 0.09,
+    "frame": "000001"
+   },
+   {
+    "object": 0,
+    "class": "Misc",
+    "distance_m": 9.1,
+    "iou_2d_3d": 0.969,
+    "lidar_points": 1351,
+    "ground_offset_m": 0.13,
+    "frame": "000002"
+   },
+   {
+    "object": 1,
+    "class": "Car",
+    "distance_m": 34.5,
+    "iou_2d_3d": 0.973,
+    "lidar_points": 67,
+    "ground_offset_m": 0.18,
+    "frame": "000002"
+   }
+  ],
+  "summary": {}
+ },
+ "injected": {
+  "issues": [
+   {
+    "type": "implausible_size",
+    "object": 0,
+    "class": "Pedestrian",
+    "detail": "h=18.9 not in (1.0, 2.1)",
+    "frame": "000000"
+   },
+   {
+    "type": "box_2d_3d_mismatch",
+    "object": 0,
+    "class": "Pedestrian",
+    "detail": "IoU 0.48 between projected cuboid and 2D box",
+    "frame": "000000"
+   },
+   {
+    "type": "box_2d_3d_mismatch",
+    "object": 0,
+    "class": "Truck",
+    "detail": "IoU 0.50 between projected cuboid and 2D box",
+    "frame": "000001"
+   },
+   {
+    "type": "box_2d_3d_mismatch",
+    "object": 1,
+    "class": "Car",
+    "detail": "IoU 0.03 between projected cuboid and 2D box",
+    "frame": "000002"
+   }
+  ],
+  "summary": {
+   "implausible_size": 1,
+   "box_2d_3d_mismatch": 3
+  }
+ }
+}

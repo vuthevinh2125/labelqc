@@ -1,11 +1,19 @@
 # labelqc
 
-Quality checks and annotator agreement for bounding-box labels in COCO format.
-Pure Python 3, no dependencies.
+[![tests](https://github.com/vuthevinh2125/labelqc/actions/workflows/tests.yml/badge.svg)](https://github.com/vuthevinh2125/labelqc/actions/workflows/tests.yml)
+
+Quality checks for labeled data: 2D boxes (COCO), video tracks (MOT) and 3D cuboids
+(KITTI), plus agreement between annotators and experiments on model-assisted labeling.
+The core needs only Python 3.9+; numpy, OpenCV and Ultralytics are optional extras.
 
 Built as a personal practice project alongside data-labeling training: it automates
 the QC steps of a labeling workflow (error checks, gold-set comparison,
-inter-annotator agreement).
+inter-annotator agreement) and tests where a model can save labeling work.
+
+```bash
+pip install "git+https://github.com/vuthevinh2125/labelqc"          # core
+pip install "labelqc[viz,lidar] @ git+https://github.com/vuthevinh2125/labelqc"  # + drawing, 3D
+```
 
 ## What it does
 
@@ -23,6 +31,16 @@ inter-annotator agreement).
 | `unlabeled_image` | image with no annotations |
 | `class_imbalance` | largest/smallest declared class count > 10 |
 
+**`tracks`**: checks tracking labels (MOT-style CSV `frame,id,x,y,w,h[,conf,class]`):
+`gap` (track missing for more than 1 frame), `short_track` (under 5 frames), `jump`
+(center moves more than one box size between frames), `size_jump` (area changes ×2.5),
+`class_flip`, `duplicate_id_in_frame`, and `duplicate_track` (two ids on the same object).
+
+**`cuboids`**: checks KITTI 3D labels (needs numpy): `implausible_size` per class,
+`box_2d_3d_mismatch` (projected cuboid vs the 2D box, IoU < 0.7), `empty_cuboid` (no
+lidar points inside within 60 m), `not_on_ground` (bottom more than 0.3 m from the local
+ground estimated from lidar).
+
 **`agree`**: compares two files on the same images. Use it for annotator vs annotator,
 or annotator vs gold set. Boxes are matched one-to-one per image by highest IoU; a pair
 agrees only if IoU ≥ `--iou` (default 0.5) **and** the class matches. Reports
@@ -32,9 +50,14 @@ and the images with the most disagreement.
 ## Usage
 
 ```bash
-python -m labelqc check annotations.json --out report
-python -m labelqc agree annotator_a.json annotator_b.json --iou 0.5 --out agreement
+labelqc check annotations.json --out report
+labelqc check annotations.json --images images/ --viz flagged/   # draw flagged boxes
+labelqc agree annotator_a.json annotator_b.json --iou 0.5 --out agreement
+labelqc tracks tracks.csv
+labelqc cuboids kitti/training
 ```
+
+(`python -m labelqc ...` works too, without installing.)
 
 YOLO-format labels (one `.txt` per image) can be converted first:
 
@@ -107,6 +130,78 @@ Reproduce: `pip install ultralytics`, download
   should go to small objects first.
 - At conf ≥ 0.25, 18 matched boxes had the wrong class (e.g. teddy bear → dog, truck → car):
   class review is still needed even when the box is right.
+- A flag is a reason to look, not proof of an error: two of the four tiny boxes are a 2 px
+  knife and a 2 px tennis ball in the distance ([`flagged_tiny_boxes.jpg`](experiments/results/flagged_tiny_boxes.jpg)).
+
+## Real-data experiment: QC of auto-generated tracks (video)
+
+Video is often pre-labeled with a detector plus a tracker, and people fix the tracks.
+`experiments/track_video.py` tracks people in OpenCV's sample street video
+([vtest.avi](https://github.com/opencv/opencv/blob/4.x/samples/data/vtest.avi), 795 frames,
+768×576) with YOLO11n + ByteTrack and runs `tracks` on the result.
+
+| frames | boxes | tracks | median track length | issues | tracks with issues |
+|---|---|---|---|---|---|
+| 795 | 4,520 | 35 | 95 frames | 44 | 22 |
+
+Issues: 39 gaps (2 to 19 missing frames), 4 short tracks, 1 size jump. Two flagged cases
+checked by eye ([`flagged_examples.jpg`](experiments/results_tracking/flagged_examples.jpg)):
+track 31 comes back after a 19-frame gap with one box around two people walking together,
+and track 15's box grows ×2.5 when two people overlap. Both are occlusion problems a
+reviewer would need to fix. There is no ground truth for this video, so the share of
+flags that are real errors was not measured.
+
+## Real-data experiment: 3D cuboid checks (KITTI)
+
+`experiments/kitti_cuboids.py` runs `cuboids` on the 3 KITTI training frames (image,
+lidar, calibration, human labels) bundled in
+[kitti_object_vis](https://github.com/kuixu/kitti_object_vis), then injects three typical
+mistakes into copies of the labels.
+
+- **Original labels (6 objects, 8.6–69.4 m away):** no issues. Projected cuboids match the
+  2D boxes at IoU 0.89–0.98; 9 to 1,351 lidar points inside each box; box bottoms within
+  0.18 m of the lidar ground where it could be estimated.
+- **Injected errors:** all 3 flagged. Pedestrian height 18.9 m instead of 1.89 →
+  `implausible_size` and `box_2d_3d_mismatch` (IoU 0.48); truck lifted 1 m →
+  `box_2d_3d_mismatch` (IoU 0.50); car shifted 2 m sideways → `box_2d_3d_mismatch` (IoU 0.03).
+- **Limits:** the shifted car still had 22 lidar points inside (down from 67), so the
+  empty-box check alone would miss it; the truck at 69 m had too few ground points for the
+  ground check. Six objects is a tiny sample: this shows the checks work, not how often they
+  fire on a full dataset.
+
+## Real-data experiment: active learning (which images to label first)
+
+`experiments/active_learning.py` simulates a labeling team on the Ultralytics
+[medical-pills](https://github.com/ultralytics/assets/releases/download/v0.0.0/medical-pills.zip)
+dataset (395 train / 112 val images, one class `pill`, which is not a COCO class: the
+COCO-pretrained YOLO11n scores mAP50 0.001 on it before any pill labels). Start with 16
+labeled images, then 4 rounds of 16 more, chosen either at random or by **uncertainty**
+(images whose detections have confidence nearest 0.5, or no detections). Each round
+fine-tunes YOLO11n from the COCO weights (20 epochs, 416 px, CPU) and scores it on all 112
+validation images. Two seeds; the existing human labels stand in for the labeling team.
+
+mAP50-95 on the validation set, mean of 2 seeds (boxes labeled in brackets):
+
+| images labeled | random | uncertainty |
+|---|---|---|
+| 16 | 0.208 (168) | 0.208 (168) |
+| 32 | 0.546 (368.5) | 0.602 (442) |
+| 48 | 0.606 (536) | 0.689 (634) |
+| 64 | 0.646 (675) | 0.725 (708.5) |
+| 80 | 0.643 (886) | 0.718 (816) |
+
+![active learning curves](experiments/results_al/active_learning.png)
+
+**What this shows**
+
+- In both seeds, 48 images chosen by uncertainty beat 80 random images
+  (mAP50-95 0.673 vs 0.629 and 0.705 vs 0.658), with fewer boxes to draw (629 vs 863 and
+  639 vs 909).
+- Uncertain images contain more pills, so counted per box the gain is smaller than per
+  image: around 600–700 boxes, uncertainty is ahead by about 0.04–0.08 mAP50-95.
+- Limits: one small single-class dataset, two seeds, short CPU training. It shows the
+  method and the size of the effect here, not a general result. Raw numbers:
+  [`experiments/results_al/rounds.jsonl`](experiments/results_al/rounds.jsonl).
 
 ## Tests
 
@@ -115,13 +210,18 @@ python -m pytest -q
 ```
 
 The tests check IoU and matching, that every injected error is detected, that a clean
-file has no annotation errors, and that a noisier annotator scores lower against gold.
+file has no annotation errors, that a noisier annotator scores lower against gold, YOLO
+conversion, aligning Label Studio exports by file name, tracking checks and cuboid
+geometry. GitHub Actions runs them on Python 3.9, 3.11 and 3.13.
 
 ## Roadmap
 
 - [x] Run on real labels (COCO128, see above)
 - [ ] Inter-annotator agreement on images labeled by two people in CVAT / Label Studio
   (labeling pack and analysis ready: `experiments/make_labeling_pack.py`, `experiments/labeling_pack/`, `experiments/two_annotators.py`; the labeling itself has not been done yet)
+- [x] Draw flagged boxes on images (`--viz`)
+- [x] Tracking checks, run on a real video
+- [x] 3D cuboid checks, run on real KITTI frames
+- [x] Active learning experiment
 - [ ] Polygon / segmentation masks
-- [ ] Draw flagged boxes on images for visual review
-- [ ] 3D cuboid checks (LiDAR)
+- [ ] Tracking checks against human ground truth (e.g. MOT17)

@@ -1,0 +1,281 @@
+{
+ "summary": {
+  "boxes": 4520,
+  "tracks": 35,
+  "frames": 795,
+  "median_track_len": 95,
+  "issues": 44,
+  "issues_by_type": {
+   "gap": 39,
+   "short_track": 4,
+   "size_jump": 1
+  },
+  "tracks_with_issues": 22
+ },
+ "issues": [
+  {
+   "type": "gap",
+   "track_id": 3,
+   "frame": 32,
+   "detail": "missing 14 frames after frame 17"
+  },
+  {
+   "type": "gap",
+   "track_id": 3,
+   "frame": 35,
+   "detail": "missing 2 frames after frame 32"
+  },
+  {
+   "type": "gap",
+   "track_id": 3,
+   "frame": 107,
+   "detail": "missing 3 frames after frame 103"
+  },
+  {
+   "type": "gap",
+   "track_id": 5,
+   "frame": 166,
+   "detail": "missing 2 frames after frame 163"
+  },
+  {
+   "type": "gap",
+   "track_id": 6,
+   "frame": 163,
+   "detail": "missing 4 frames after frame 158"
+  },
+  {
+   "type": "short_track",
+   "track_id": 9,
+   "frame": 24,
+   "detail": "4 frames"
+  },
+  {
+   "type": "gap",
+   "track_id": 15,
+   "frame": 215,
+   "detail": "missing 4 frames after frame 210"
+  },
+  {
+   "type": "size_jump",
+   "track_id": 15,
+   "frame": 316,
+   "detail": "area \u00d72.5"
+  },
+  {
+   "type": "gap",
+   "track_id": 15,
+   "frame": 343,
+   "detail": "missing 4 frames after frame 338"
+  },
+  {
+   "type": "short_track",
+   "track_id": 24,
+   "frame": 61,
+   "detail": "4 frames"
+  },
+  {
+   "type": "gap",
+   "track_id": 25,
+   "frame": 107,
+   "detail": "missing 2 frames after frame 104"
+  },
+  {
+   "type": "gap",
+   "track_id": 25,
+   "frame": 112,
+   "detail": "missing 3 frames after frame 108"
+  },
+  {
+   "type": "short_track",
+   "track_id": 31,
+   "frame": 84,
+   "detail": "4 frames"
+  },
+  {
+   "type": "gap",
+   "track_id": 31,
+   "frame": 105,
+   "detail": "missing 19 frames after frame 85"
+  },
+  {
+   "type": "gap",
+   "track_id": 33,
+   "frame": 166,
+   "detail": "missing 3 frames after frame 162"
+  },
+  {
+   "type": "gap",
+   "track_id": 39,
+   "frame": 161,
+   "detail": "missing 11 frames after frame 149"
+  },
+  {
+   "type": "gap",
+   "track_id": 39,
+   "frame": 171,
+   "detail": "missing 4 frames after frame 166"
+  },
+  {
+   "type": "gap",
+   "track_id": 39,
+   "frame": 297,
+   "detail": "missing 2 frames after frame 294"
+  },
+  {
+   "type": "gap",
+   "track_id": 39,
+   "frame": 321,
+   "detail": "missing 2 frames after frame 318"
+  },
+  {
+   "type": "gap",
+   "track_id": 39,
+   "frame": 363,
+   "detail": "missing 18 frames after frame 344"
+  },
+  {
+   "type": "gap",
+   "track_id": 54,
+   "frame": 274,
+   "detail": "missing 3 frames after frame 270"
+  },
+  {
+   "type": "gap",
+   "track_id": 54,
+   "frame": 307,
+   "detail": "missing 2 frames after frame 304"
+  },
+  {
+   "type": "gap",
+   "track_id": 54,
+   "frame": 356,
+   "detail": "missing 3 frames after frame 352"
+  },
+  {
+   "type": "gap",
+   "track_id": 61,
+   "frame": 359,
+   "detail": "missing 9 frames after frame 349"
+  },
+  {
+   "type": "gap",
+   "track_id": 64,
+   "frame": 476,
+   "detail": "missing 2 frames after frame 473"
+  },
+  {
+   "type": "gap",
+   "track_id": 68,
+   "frame": 486,
+   "detail": "missing 2 frames after frame 483"
+  },
+  {
+   "type": "gap",
+   "track_id": 68,
+   "frame": 509,
+   "detail": "missing 3 frames after frame 505"
+  },
+  {
+   "type": "gap",
+   "track_id": 68,
+   "frame": 728,
+   "detail": "missing 2 frames after frame 725"
+  },
+  {
+   "type": "gap",
+   "track_id": 69,
+   "frame": 483,
+   "detail": "missing 7 frames after frame 475"
+  },
+  {
+   "type": "gap",
+   "track_id": 75,
+   "frame": 554,
+   "detail": "missing 9 frames after frame 544"
+  },
+  {
+   "type": "gap",
+   "track_id": 75,
+   "frame": 632,
+   "detail": "missing 3 frames after frame 628"
+  },
+  {
+   "type": "gap",
+   "track_id": 75,
+   "frame": 716,
+   "detail": "missing 7 frames after frame 708"
+  },
+  {
+   "type": "gap",
+   "track_id": 87,
+   "frame": 567,
+   "detail": "missing 2 frames after frame 564"
+  },
+  {
+   "type": "gap",
+   "track_id": 89,
+   "frame": 633,
+   "detail": "missing 4 frames after frame 628"
+  },
+  {
+   "type": "gap",
+   "track_id": 89,
+   "frame": 674,
+   "detail": "missing 3 frames after frame 670"
+  },
+  {
+   "type": "gap",
+   "track_id": 89,
+   "frame": 756,
+   "detail": "missing 2 frames after frame 753"
+  },
+  {
+   "type": "gap",
+   "track_id": 90,
+   "frame": 663,
+   "detail": "missing 3 frames after frame 659"
+  },
+  {
+   "type": "gap",
+   "track_id": 90,
+   "frame": 689,
+   "detail": "missing 3 frames after frame 685"
+  },
+  {
+   "type": "gap",
+   "track_id": 90,
+   "frame": 694,
+   "detail": "missing 2 frames after frame 691"
+  },
+  {
+   "type": "gap",
+   "track_id": 96,
+   "frame": 731,
+   "detail": "missing 3 frames after frame 727"
+  },
+  {
+   "type": "gap",
+   "track_id": 96,
+   "frame": 751,
+   "detail": "missing 8 frames after frame 742"
+  },
+  {
+   "type": "gap",
+   "track_id": 96,
+   "frame": 772,
+   "detail": "missing 3 frames after frame 768"
+  },
+  {
+   "type": "short_track",
+   "track_id": 98,
+   "frame": 696,
+   "detail": "2 frames"
+  },
+  {
+   "type": "gap",
+   "track_id": 99,
+   "frame": 728,
+   "detail": "missing 2 frames after frame 725"
+  }
+ ]
+}

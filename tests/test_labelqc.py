@@ -108,3 +108,48 @@ def test_align_to_matches_by_file_name():
     out = align_to(ref, other, keep_classes={"person"})
     assert list(out.images) == [1]
     assert [(a["image_id"], out.category_name(a["category_id"])) for a in out.annotations] == [(1, "person")]
+
+
+def test_tracking_checks_find_known_problems():
+    from labelqc.tracking import check_tracks
+    rows = []
+    for f in range(1, 21):                       # clean track 1
+        rows.append({"frame": f, "id": 1, "bbox": [10 + f, 10, 20, 40], "cls": "person"})
+    for f in list(range(1, 6)) + list(range(12, 21)):   # track 2 has a 6-frame gap
+        rows.append({"frame": f, "id": 2, "bbox": [200 + f, 10, 20, 40], "cls": "person"})
+    rows.append({"frame": 10, "id": 3, "bbox": [400, 10, 20, 40]})   # short track
+    rows.append({"frame": 11, "id": 3, "bbox": [400, 10, 20, 40]})
+    for f in range(1, 11):                       # track 4 jumps at frame 6, flips class
+        x = 600 if f < 6 else 900
+        rows.append({"frame": f, "id": 4, "bbox": [x, 100, 20, 40], "cls": "person" if f < 8 else "car"})
+    for f in range(1, 6):                        # track 5 duplicates track 1
+        rows.append({"frame": f, "id": 5, "bbox": [10 + f, 10, 20, 41], "cls": "person"})
+    res = check_tracks(rows)
+    kinds = {(i["type"], i["track_id"]) for i in res["issues"]}
+    assert ("gap", 2) in kinds
+    assert ("short_track", 3) in kinds
+    assert ("jump", 4) in kinds
+    assert ("class_flip", 4) in kinds
+    assert ("duplicate_track", 5) in kinds
+    assert not any(t == 1 for _, t in kinds)
+
+
+def test_cuboid_geometry_and_checks():
+    np = pytest.importorskip("numpy")
+    from labelqc.cuboid import check_frame, points_in_box, project_box
+    calib = {"P2": np.array([[700.0, 0, 600, 0], [0, 700, 180, 0], [0, 0, 1, 0]]),
+             "R0": np.eye(4), "Tr": np.eye(4)}
+    car = {"index": 0, "type": "Car", "truncated": 0.0, "hwl": [1.5, 1.8, 4.0],
+           "xyz": [0.0, 1.6, 20.0], "ry": 0.3}
+    proj = project_box(car, calib)
+    car["bbox2d"] = proj
+    rng = np.random.default_rng(0)
+    inside = np.column_stack([rng.uniform(-1.5, 1.5, 200), rng.uniform(0.2, 1.5, 200), rng.uniform(19, 21, 200)])
+    ground = np.column_stack([rng.uniform(-5, 5, 400), np.full(400, 1.6), rng.uniform(15, 25, 400)])
+    pts = np.vstack([inside[points_in_box(car, inside)], ground])
+    issues, stats = check_frame([car], calib, pts, None)
+    assert issues == [] and stats[0]["lidar_points"] > 50
+    assert abs(stats[0]["ground_offset_m"]) < 0.05
+    bad = dict(car, hwl=[15.0, 1.8, 4.0], xyz=[0.0, 0.6, 20.0])
+    kinds = {i["type"] for i in check_frame([bad], calib, pts, (1240, 375))[0]}
+    assert {"implausible_size", "not_on_ground", "box_2d_3d_mismatch"} <= kinds

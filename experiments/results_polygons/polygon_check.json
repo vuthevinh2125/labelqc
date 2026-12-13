@@ -1,0 +1,277 @@
+{
+ "without_splitting": {
+  "polygons": 929,
+  "multi_piece_polygons": 82,
+  "issues": 60,
+  "polygons_with_issues": 44,
+  "issues_by_type": {
+   "low_fill": 17,
+   "self_intersection": 19,
+   "spike": 17,
+   "tiny_area": 7
+  }
+ },
+ "with_splitting": {
+  "polygons": 929,
+  "multi_piece_polygons": 82,
+  "issues": 19,
+  "polygons_with_issues": 19,
+  "issues_by_type": {
+   "spike": 12,
+   "low_fill": 1,
+   "self_intersection": 2,
+   "tiny_area": 4
+  }
+ },
+ "issues": [
+  {
+   "type": "spike",
+   "file": "000000000110.jpg",
+   "polygon": 20,
+   "class": "dining table",
+   "points": 31,
+   "detail": "1 sharp turn-backs"
+  },
+  {
+   "type": "spike",
+   "file": "000000000143.jpg",
+   "polygon": 1,
+   "class": "bird",
+   "points": 39,
+   "detail": "1 sharp turn-backs (piece 2 of 2)"
+  },
+  {
+   "type": "spike",
+   "file": "000000000143.jpg",
+   "polygon": 4,
+   "class": "bird",
+   "points": 30,
+   "detail": "1 sharp turn-backs"
+  },
+  {
+   "type": "spike",
+   "file": "000000000149.jpg",
+   "polygon": 4,
+   "class": "kite",
+   "points": 17,
+   "detail": "3 sharp turn-backs"
+  },
+  {
+   "type": "low_fill",
+   "file": "000000000201.jpg",
+   "polygon": 7,
+   "class": "snowboard",
+   "points": 15,
+   "detail": "fills 10% of its box"
+  },
+  {
+   "type": "self_intersection",
+   "file": "000000000309.jpg",
+   "polygon": 3,
+   "class": "teddy bear",
+   "points": 21,
+   "detail": "1 crossing edge pairs"
+  },
+  {
+   "type": "spike",
+   "file": "000000000312.jpg",
+   "polygon": 3,
+   "class": "elephant",
+   "points": 36,
+   "detail": "1 sharp turn-backs"
+  },
+  {
+   "type": "spike",
+   "file": "000000000315.jpg",
+   "polygon": 10,
+   "class": "umbrella",
+   "points": 8,
+   "detail": "1 sharp turn-backs"
+  },
+  {
+   "type": "spike",
+   "file": "000000000357.jpg",
+   "polygon": 14,
+   "class": "person",
+   "points": 12,
+   "detail": "2 sharp turn-backs"
+  },
+  {
+   "type": "spike",
+   "file": "000000000389.jpg",
+   "polygon": 10,
+   "class": "backpack",
+   "points": 28,
+   "detail": "1 sharp turn-backs"
+  },
+  {
+   "type": "spike",
+   "file": "000000000443.jpg",
+   "polygon": 5,
+   "class": "person",
+   "points": 33,
+   "detail": "1 sharp turn-backs"
+  },
+  {
+   "type": "tiny_area",
+   "file": "000000000531.jpg",
+   "polygon": 5,
+   "class": "sports ball",
+   "points": 10,
+   "detail": "4.1 px\u00b2"
+  },
+  {
+   "type": "tiny_area",
+   "file": "000000000531.jpg",
+   "polygon": 13,
+   "class": "tennis racket",
+   "points": 8,
+   "detail": "14.0 px\u00b2"
+  },
+  {
+   "type": "spike",
+   "file": "000000000536.jpg",
+   "polygon": 8,
+   "class": "cell phone",
+   "points": 25,
+   "detail": "1 sharp turn-backs (piece 1 of 2)"
+  },
+  {
+   "type": "tiny_area",
+   "file": "000000000540.jpg",
+   "polygon": 6,
+   "class": "traffic light",
+   "points": 13,
+   "detail": "2.9 px\u00b2"
+  },
+  {
+   "type": "tiny_area",
+   "file": "000000000542.jpg",
+   "polygon": 13,
+   "class": "tie",
+   "points": 10,
+   "detail": "7.4 px\u00b2"
+  },
+  {
+   "type": "self_intersection",
+   "file": "000000000560.jpg",
+   "polygon": 1,
+   "class": "sink",
+   "points": 16,
+   "detail": "1 crossing edge pairs"
+  },
+  {
+   "type": "spike",
+   "file": "000000000599.jpg",
+   "polygon": 0,
+   "class": "potted plant",
+   "points": 37,
+   "detail": "1 sharp turn-backs"
+  },
+  {
+   "type": "spike",
+   "file": "000000000599.jpg",
+   "polygon": 2,
+   "class": "couch",
+   "points": 80,
+   "detail": "1 sharp turn-backs (piece 2 of 2)"
+  }
+ ],
+ "sheet_order": [
+  [
+   "000000000110.jpg",
+   20,
+   "spike"
+  ],
+  [
+   "000000000143.jpg",
+   1,
+   "spike"
+  ],
+  [
+   "000000000143.jpg",
+   4,
+   "spike"
+  ],
+  [
+   "000000000149.jpg",
+   4,
+   "spike"
+  ],
+  [
+   "000000000201.jpg",
+   7,
+   "low_fill"
+  ],
+  [
+   "000000000309.jpg",
+   3,
+   "self_intersection"
+  ],
+  [
+   "000000000312.jpg",
+   3,
+   "spike"
+  ],
+  [
+   "000000000315.jpg",
+   10,
+   "spike"
+  ],
+  [
+   "000000000357.jpg",
+   14,
+   "spike"
+  ],
+  [
+   "000000000389.jpg",
+   10,
+   "spike"
+  ],
+  [
+   "000000000443.jpg",
+   5,
+   "spike"
+  ],
+  [
+   "000000000531.jpg",
+   5,
+   "tiny_area"
+  ],
+  [
+   "000000000531.jpg",
+   13,
+   "tiny_area"
+  ],
+  [
+   "000000000536.jpg",
+   8,
+   "spike"
+  ],
+  [
+   "000000000540.jpg",
+   6,
+   "tiny_area"
+  ],
+  [
+   "000000000542.jpg",
+   13,
+   "tiny_area"
+  ],
+  [
+   "000000000560.jpg",
+   1,
+   "self_intersection"
+  ],
+  [
+   "000000000599.jpg",
+   0,
+   "spike"
+  ],
+  [
+   "000000000599.jpg",
+   2,
+   "spike"
+  ]
+ ]
+}

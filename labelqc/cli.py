@@ -70,6 +70,13 @@ def main(argv=None):
     u.add_argument("predictions", help="model predictions (COCO JSON, annotations with 'score')")
     u.add_argument("--out")
 
+    g = sub.add_parser("polygons", help="check YOLO-seg polygon labels")
+    g.add_argument("images_dir")
+    g.add_argument("labels_dir")
+    g.add_argument("--names", required=True, help="text file with one class name per line")
+    g.add_argument("--no-split", action="store_true", help="don't split multi-piece polygons at bridges")
+    g.add_argument("--out")
+
     t = sub.add_parser("tracks", help="check tracking labels (MOT-style CSV)")
     t.add_argument("file")
     t.add_argument("--min-track-len", type=int, default=5)
@@ -105,6 +112,18 @@ def main(argv=None):
         md += [f"| {k} | {x['type']} | {x['image_id']} | {x['class']} | {x['score']} | "
                f"{[round(v) for v in x['bbox']]} |" for k, x in enumerate(sus[:100], 1)]
         _write(args.out, {"suspects": sus}, "\n".join(md) + "\n")
+        return 0
+    if args.cmd == "polygons":
+        from .polygon import check_images, load_yolo_seg
+        with open(args.names, encoding="utf-8") as f:
+            names = [line.strip() for line in f if line.strip()]
+        res = check_images(load_yolo_seg(args.images_dir, args.labels_dir, names), {"split_bridges": not args.no_split})
+        sm = res["summary"]
+        md = ["# Polygon QC report", "", f"- Polygons: **{sm['polygons']}** ({sm['multi_piece_polygons']} in several pieces)",
+              f"- Issues: **{sm['issues']}** on **{sm['polygons_with_issues']}** polygons", "",
+              "| File | Polygon | Class | Type | Detail |", "|---|---|---|---|---|"]
+        md += [f"| {i['file']} | {i['polygon']} | {i['class']} | {i['type']} | {i['detail']} |" for i in res["issues"]]
+        _write(args.out, res, "\n".join(md) + "\n")
         return 0
     if args.cmd == "tracks":
         from .tracking import check_tracks, load_mot, tracks_markdown

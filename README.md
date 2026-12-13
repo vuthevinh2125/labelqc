@@ -2,8 +2,8 @@
 
 [![tests](https://github.com/vuthevinh2125/labelqc/actions/workflows/tests.yml/badge.svg)](https://github.com/vuthevinh2125/labelqc/actions/workflows/tests.yml)
 
-Quality checks for labeled data: 2D boxes (COCO), video tracks (MOT) and 3D cuboids
-(KITTI), plus agreement between annotators and experiments on model-assisted labeling.
+Quality checks for labeled data: 2D boxes (COCO), segmentation polygons, video tracks
+(MOT) and 3D cuboids (KITTI), plus agreement between annotators and experiments on model-assisted labeling.
 The core needs only Python 3.10+; numpy, OpenCV and Ultralytics are optional extras.
 
 Built as a personal practice project alongside data-labeling training: it automates
@@ -41,6 +41,11 @@ pip install "labelqc[viz,lidar] @ git+https://github.com/vuthevinh2125/labelqc" 
 lidar points inside within 60 m), `not_on_ground` (bottom more than 0.3 m from the local
 ground estimated from lidar).
 
+**`polygons`**: checks segmentation polygons (YOLO-seg): `too_few_points`, `tiny_area`
+(< 16 px²), `out_of_bounds`, `self_intersection`, `spike` (outline turns back at < 10°),
+`low_fill` (< 10% of its box). Objects in several pieces are often stored as one outline
+joined by zero-width "bridges"; polygons are split at those first (`--no-split` to turn off).
+
 **`suspects`**: ranks likely label errors from model predictions: `missing_label` (confident
 model box with no human box), `spurious_label` (human box no model box overlaps), `wrong_class`
 and `loose_box`. The model must not have been trained on the labels it checks (use
@@ -58,6 +63,7 @@ and the images with the most disagreement.
 labelqc check annotations.json --out report
 labelqc check annotations.json --images images/ --viz flagged/   # draw flagged boxes
 labelqc agree annotator_a.json annotator_b.json --iou 0.5 --out agreement
+labelqc polygons images/ labels/ --names classes.txt
 labelqc suspects labels.json predictions.json      # rank likely label errors
 labelqc tracks tracks.csv
 labelqc cuboids kitti/training
@@ -138,6 +144,27 @@ Reproduce: `pip install ultralytics`, download
   class review is still needed even when the box is right.
 - A flag is a reason to look, not proof of an error: two of the four tiny boxes are a 2 px
   knife and a 2 px tennis ball in the distance ([`flagged_tiny_boxes.jpg`](experiments/results/flagged_tiny_boxes.jpg)).
+
+## Real-data experiment: segmentation polygons (COCO128-seg)
+
+`experiments/check_polygons.py` runs `polygons` on the 929 human polygons of
+[COCO128-seg](https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128-seg.zip).
+
+| | flags | polygons flagged | self-intersection | spike | low fill | tiny area |
+|---|---|---|---|---|---|---|
+| each polygon as one outline | 60 | 44 | 19 | 17 | 17 | 7 |
+| split at bridges first | 19 | 19 | 2 | 12 | 1 | 4 |
+
+- 82 of the 929 polygons are objects in several pieces (e.g. a giraffe split by another
+  giraffe) joined by bridges. Splitting at bridges removed 41 of the 60 flags; the four
+  self-intersections checked by eye before splitting were all bridges, not drawing errors.
+- After splitting, all 19 flags were reviewed by eye
+  ([`review.md`](experiments/results_polygons/review.md),
+  [`flagged_polygons.jpg`](experiments/results_polygons/flagged_polygons.jpg)): 3 are real
+  outline errors (a stray point pulling a long spike off a phone, two small folds), 10 fire on
+  real thin parts or tiny objects (tails, straps, a distant ball), 6 are unclear.
+- A format detail mattered more than any threshold: checked as they come, merged polygons
+  would have added 41 flags for reviewers to look at.
 
 ## Real-data experiment: QC of auto-generated tracks (video)
 
@@ -242,7 +269,7 @@ python -m pytest -q
 The tests check IoU and matching, that every injected error is detected, that a clean
 file has no annotation errors, that a noisier annotator scores lower against gold, YOLO
 conversion, aligning Label Studio exports by file name, tracking checks, cuboid
-geometry and label-error flags. GitHub Actions runs them on Python 3.10, 3.12 and 3.13.
+geometry, label-error flags and polygon checks. GitHub Actions runs them on Python 3.10, 3.12 and 3.13.
 
 ## Roadmap
 
@@ -254,5 +281,5 @@ geometry and label-error flags. GitHub Actions runs them on Python 3.10, 3.12 an
 - [x] 3D cuboid checks, run on real KITTI frames
 - [x] Active learning experiment
 - [x] Rank likely label errors with a model, reviewed on two real datasets
-- [ ] Polygon / segmentation masks
+- [x] Polygon checks, run on real COCO polygons
 - [ ] Tracking checks against human ground truth (e.g. MOT17)

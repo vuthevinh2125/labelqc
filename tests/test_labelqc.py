@@ -175,3 +175,21 @@ def test_find_suspects_flags_each_kind():
     assert kinds["loose_box"]["annotation_id"] == 3
     assert kinds["missing_label"]["class"] == "cup"
     assert len(kinds) == 4
+
+
+def test_polygon_checks_and_bridge_split():
+    from labelqc.polygon import check_polygon, split_parts
+    square = [(0, 0), (100, 0), (100, 100), (0, 100)]
+    assert check_polygon(square, 200, 200) == []
+    bow = [(0, 0), (100, 100), (100, 0), (0, 100)]              # bow-tie folds over itself
+    assert any(k == "self_intersection" for k, _ in check_polygon(bow, 200, 200))
+    spiky = [(0, 0), (100, 0), (100, 100), (50, 100), (52, 300), (48, 100), (0, 100)]
+    assert any(k == "spike" for k, _ in check_polygon(spiky, 400, 400))
+    assert [k for k, _ in check_polygon([(0, 0), (3, 0), (3, 3)], 10, 10)] == ["tiny_area"]
+    assert any(k == "out_of_bounds" for k, _ in check_polygon([(-20, 0), (50, 0), (50, 50)], 100, 100))
+    # two squares joined by a bridge (walk over, trace the second, walk back)
+    a, b = [(0, 0), (40, 0), (40, 40), (0, 40)], [(100, 0), (140, 0), (140, 40), (100, 40)]
+    merged = a[:2] + [b[0]] + b[1:] + [b[0]] + a[1:]
+    parts = split_parts(merged)
+    assert sorted(len(p) for p in parts) == [4, 4]
+    assert check_polygon(merged, 200, 200) == []

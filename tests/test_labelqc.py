@@ -153,3 +153,25 @@ def test_cuboid_geometry_and_checks():
     bad = dict(car, hwl=[15.0, 1.8, 4.0], xyz=[0.0, 0.6, 20.0])
     kinds = {i["type"] for i in check_frame([bad], calib, pts, (1240, 375))[0]}
     assert {"implausible_size", "not_on_ground", "box_2d_3d_mismatch"} <= kinds
+
+
+def test_find_suspects_flags_each_kind():
+    from labelqc.suspects import find_suspects
+    cats = [{"id": 0, "name": "sink"}, {"id": 1, "name": "bowl"}, {"id": 2, "name": "cup"}]
+    img = [{"id": 1, "file_name": "a.jpg", "width": 640, "height": 480}]
+    human = CocoDataset({"images": img, "categories": cats, "annotations": [
+        {"id": 1, "image_id": 1, "category_id": 1, "bbox": [10, 10, 100, 50]},    # model says sink
+        {"id": 2, "image_id": 1, "category_id": 2, "bbox": [400, 300, 150, 150]},  # model sees nothing
+        {"id": 3, "image_id": 1, "category_id": 2, "bbox": [200, 10, 100, 100]},   # loose: model box shifted
+    ]})
+    pred = CocoDataset({"images": img, "categories": cats, "annotations": [
+        {"id": 1, "image_id": 1, "category_id": 0, "bbox": [12, 10, 98, 50], "score": 0.9},
+        {"id": 2, "image_id": 1, "category_id": 2, "bbox": [240, 30, 100, 100], "score": 0.8},
+        {"id": 3, "image_id": 1, "category_id": 2, "bbox": [10, 300, 60, 60], "score": 0.85},  # unlabeled cup
+    ]})
+    kinds = {s["type"]: s for s in find_suspects(human, pred)}
+    assert kinds["wrong_class"]["model_class"] == "sink"
+    assert kinds["spurious_label"]["annotation_id"] == 2
+    assert kinds["loose_box"]["annotation_id"] == 3
+    assert kinds["missing_label"]["class"] == "cup"
+    assert len(kinds) == 4

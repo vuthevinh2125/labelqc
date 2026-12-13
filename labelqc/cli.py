@@ -65,6 +65,11 @@ def main(argv=None):
     a.add_argument("--iou", type=float, default=0.5)
     a.add_argument("--out")
 
+    u = sub.add_parser("suspects", help="rank likely label errors using model predictions")
+    u.add_argument("labels", help="human labels (COCO JSON)")
+    u.add_argument("predictions", help="model predictions (COCO JSON, annotations with 'score')")
+    u.add_argument("--out")
+
     t = sub.add_parser("tracks", help="check tracking labels (MOT-style CSV)")
     t.add_argument("file")
     t.add_argument("--min-track-len", type=int, default=5)
@@ -89,6 +94,17 @@ def main(argv=None):
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=1, ensure_ascii=False)
         print(f"Wrote {args.out}: {len(data['images'])} images, {len(data['annotations'])} boxes")
+        return 0
+    if args.cmd == "suspects":
+        from .coco import align_to
+        from .suspects import find_suspects
+        human = CocoDataset.load(args.labels)
+        sus = find_suspects(human, align_to(human, CocoDataset.load(args.predictions)))
+        md = ["# Likely label errors (highest score first)", "", "| # | Type | Image | Class | Score | bbox |",
+              "|---|---|---|---|---|---|"]
+        md += [f"| {k} | {x['type']} | {x['image_id']} | {x['class']} | {x['score']} | "
+               f"{[round(v) for v in x['bbox']]} |" for k, x in enumerate(sus[:100], 1)]
+        _write(args.out, {"suspects": sus}, "\n".join(md) + "\n")
         return 0
     if args.cmd == "tracks":
         from .tracking import check_tracks, load_mot, tracks_markdown

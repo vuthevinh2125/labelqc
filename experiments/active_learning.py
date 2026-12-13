@@ -42,8 +42,8 @@ def make_split(root, names, work, tag):
 
 def uncertainty(model, root, names, imgsz):
     scores = {}
-    paths = [os.path.join(root, "images", "train", n) for n in names]
-    for n, res in zip(names, model.predict(paths, conf=0.05, imgsz=imgsz, verbose=False, stream=True)):
+    for n in names:  # one image per call: a list of paths is run as one batch
+        res = model.predict(os.path.join(root, "images", "train", n), conf=0.05, imgsz=imgsz, verbose=False)[0]
         c = res.boxes.conf.tolist()
         scores[n] = sum(1 - abs(2 * x - 1) for x in c) / len(c) if c else 1.0
     return scores

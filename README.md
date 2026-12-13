@@ -41,6 +41,11 @@ pip install "labelqc[viz,lidar] @ git+https://github.com/vuthevinh2125/labelqc" 
 lidar points inside within 60 m), `not_on_ground` (bottom more than 0.3 m from the local
 ground estimated from lidar).
 
+**`suspects`**: ranks likely label errors from model predictions: `missing_label` (confident
+model box with no human box), `spurious_label` (human box no model box overlaps), `wrong_class`
+and `loose_box`. The model must not have been trained on the labels it checks (use
+cross-validation).
+
 **`agree`**: compares two files on the same images. Use it for annotator vs annotator,
 or annotator vs gold set. Boxes are matched one-to-one per image by highest IoU; a pair
 agrees only if IoU ≥ `--iou` (default 0.5) **and** the class matches. Reports
@@ -53,6 +58,7 @@ and the images with the most disagreement.
 labelqc check annotations.json --out report
 labelqc check annotations.json --images images/ --viz flagged/   # draw flagged boxes
 labelqc agree annotator_a.json annotator_b.json --iou 0.5 --out agreement
+labelqc suspects labels.json predictions.json      # rank likely label errors
 labelqc tracks tracks.csv
 labelqc cuboids kitti/training
 ```
@@ -203,6 +209,30 @@ mAP50-95 on the validation set, mean of 2 seeds (boxes labeled in brackets):
   method and the size of the effect here, not a general result. Raw numbers:
   [`experiments/results_al/rounds.jsonl`](experiments/results_al/rounds.jsonl).
 
+## Real-data experiment: finding label errors with a model
+
+`experiments/find_label_errors.py` runs `suspects` on two real datasets, then the top 24
+flags of each were reviewed by eye. Every verdict is in a table next to the images, so it
+can be re-checked: [`coco128_review.md`](experiments/results_suspects/coco128_review.md),
+[`pills_review.md`](experiments/results_suspects/pills_review.md).
+
+| dataset | model | human boxes | flags | top 24: label problem / model wrong / unclear |
+|---|---|---|---|---|
+| COCO128 | YOLO11m, pretrained on COCO | 929 | 227 | 8 / 4 / 12 |
+| medical-pills | YOLO11n, 2-fold cross-validation (mAP50 0.975, 0.973) | 5,594 | 165 | 1 / 19 / 4 |
+
+**What this shows**
+
+- On COCO128 the flags found real problems: a vessel sink labeled as a bowl, one seat
+  labeled both bench and chair, a sink box covering the whole counter, and unlabeled
+  objects (a mug, a microwave, a donut). 8 of the top 24 flags point to 6 distinct problems.
+- On medical-pills the labels look clean: the confident "missing" flags are look-alikes
+  (coins, paper cups, empty blister cells). Those images are more useful as hard negatives
+  for training than as label fixes.
+- So the ranking saves review time on a noisy dataset, but on a clean one most flags are
+  model mistakes; someone still has to look. YOLO11m has seen COCO128's labels in training,
+  so its COCO128 flags are conservative.
+
 ## Tests
 
 ```bash
@@ -211,8 +241,8 @@ python -m pytest -q
 
 The tests check IoU and matching, that every injected error is detected, that a clean
 file has no annotation errors, that a noisier annotator scores lower against gold, YOLO
-conversion, aligning Label Studio exports by file name, tracking checks and cuboid
-geometry. GitHub Actions runs them on Python 3.10, 3.12 and 3.13.
+conversion, aligning Label Studio exports by file name, tracking checks, cuboid
+geometry and label-error flags. GitHub Actions runs them on Python 3.10, 3.12 and 3.13.
 
 ## Roadmap
 
@@ -223,5 +253,6 @@ geometry. GitHub Actions runs them on Python 3.10, 3.12 and 3.13.
 - [x] Tracking checks, run on a real video
 - [x] 3D cuboid checks, run on real KITTI frames
 - [x] Active learning experiment
+- [x] Rank likely label errors with a model, reviewed on two real datasets
 - [ ] Polygon / segmentation masks
 - [ ] Tracking checks against human ground truth (e.g. MOT17)

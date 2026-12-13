@@ -1,0 +1,3188 @@
+[
+ {
+  "type": "spurious_label",
+  "image_id": 24,
+  "bbox": [
+   111.94,
+   123.64,
+   469.96,
+   163.3
+  ],
+  "class": "handbag",
+  "annotation_id": 151,
+  "score": 0.9,
+  "file": "000000000127.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 40,
+  "bbox": [
+   1.08,
+   108.94,
+   638.92,
+   366.75
+  ],
+  "class": "sink",
+  "annotation_id": 314,
+  "score": 0.9,
+  "file": "000000000208.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 72,
+  "bbox": [
+   480.0,
+   315.43,
+   150.86,
+   158.34
+  ],
+  "class": "cup",
+  "annotation_id": 594,
+  "score": 0.9,
+  "file": "000000000397.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 120,
+  "bbox": [
+   271.29,
+   72.62,
+   103.71,
+   238.38
+  ],
+  "class": "bench",
+  "annotation_id": 878,
+  "score": 0.9,
+  "file": "000000000623.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 120,
+  "bbox": [
+   273.62,
+   62.92,
+   99.62,
+   239.84
+  ],
+  "class": "chair",
+  "annotation_id": 880,
+  "score": 0.9,
+  "file": "000000000623.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 98,
+  "bbox": [
+   137.31698608398438,
+   399.4559326171875,
+   68.8953857421875,
+   80.2655029296875
+  ],
+  "class": "person",
+  "score": 0.8338,
+  "file": "000000000531.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 23,
+  "bbox": [
+   283.5303039550781,
+   60.52981948852539,
+   26.92474365234375,
+   31.71889877319336
+  ],
+  "class": "cup",
+  "score": 0.8293,
+  "file": "000000000113.jpg"
+ },
+ {
+  "type": "wrong_class",
+  "image_id": 54,
+  "bbox": [
+   78.55,
+   43.64,
+   215.68,
+   379.01
+  ],
+  "class": "sandwich",
+  "model_class": "hot dog",
+  "annotation_id": 473,
+  "score": 0.7999,
+  "file": "000000000321.jpg"
+ },
+ {
+  "type": "wrong_class",
+  "image_id": 58,
+  "bbox": [
+   88.45,
+   0.0,
+   173.66,
+   71.94
+  ],
+  "class": "cup",
+  "model_class": "bowl",
+  "annotation_id": 489,
+  "score": 0.7941,
+  "file": "000000000332.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 53,
+  "bbox": [
+   278.6812438964844,
+   319.3979187011719,
+   52.85626220703125,
+   78.98248291015625
+  ],
+  "class": "handbag",
+  "score": 0.7884,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 28,
+  "bbox": [
+   66.87017822265625,
+   0.31085205078125,
+   203.03204345703125,
+   377.535888671875
+  ],
+  "class": "bottle",
+  "score": 0.7838,
+  "file": "000000000142.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 42,
+  "bbox": [
+   420.2,
+   85.51,
+   219.8,
+   56.09
+  ],
+  "class": "airplane",
+  "annotation_id": 338,
+  "score": 0.7807,
+  "file": "000000000247.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 53,
+  "bbox": [
+   0.4365234375,
+   332.37188720703125,
+   183.63088989257812,
+   93.4361572265625
+  ],
+  "class": "chair",
+  "score": 0.7692,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 48,
+  "bbox": [
+   0.060054779052734375,
+   211.40487670898438,
+   46.929988861083984,
+   111.53668212890625
+  ],
+  "class": "microwave",
+  "score": 0.7588,
+  "file": "000000000294.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 48,
+  "bbox": [
+   224.1595001220703,
+   351.77886962890625,
+   135.52622985839844,
+   73.05517578125
+  ],
+  "class": "microwave",
+  "score": 0.7338,
+  "file": "000000000294.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 79,
+  "bbox": [
+   146.35824584960938,
+   546.0804443359375,
+   73.32986450195312,
+   93.7274169921875
+  ],
+  "class": "bottle",
+  "score": 0.718,
+  "file": "000000000436.jpg"
+ },
+ {
+  "type": "wrong_class",
+  "image_id": 113,
+  "bbox": [
+   73.0,
+   292.99,
+   92.87,
+   27.6
+  ],
+  "class": "bowl",
+  "model_class": "sink",
+  "annotation_id": 847,
+  "score": 0.6845,
+  "file": "000000000590.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 40,
+  "bbox": [
+   45.07440185546875,
+   200.4029541015625,
+   190.2781982421875,
+   279.45806884765625
+  ],
+  "class": "person",
+  "score": 0.6824,
+  "file": "000000000208.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 40,
+  "bbox": [
+   219.41224670410156,
+   329.7491455078125,
+   420.26341247558594,
+   149.760986328125
+  ],
+  "class": "sink",
+  "score": 0.6702,
+  "file": "000000000208.jpg"
+ },
+ {
+  "type": "missing_label",
+  "image_id": 80,
+  "bbox": [
+   387.28924560546875,
+   99.32559204101562,
+   93.8834228515625,
+   236.52755737304688
+  ],
+  "class": "donut",
+  "score": 0.6619,
+  "file": "000000000438.jpg"
+ },
+ {
+  "type": "wrong_class",
+  "image_id": 67,
+  "bbox": [
+   123.39,
+   468.86,
+   39.07,
+   19.32
+  ],
+  "class": "laptop",
+  "model_class": "book",
+  "annotation_id": 558,
+  "score": 0.6204,
+  "file": "000000000384.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 30,
+  "bbox": [
+   48.54,
+   79.82,
+   393.71,
+   400.18
+  ],
+  "class": "giraffe",
+  "annotation_id": 184,
+  "iou": 0.353,
+  "score": 0.6127,
+  "file": "000000000144.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 64,
+  "bbox": [
+   285.15,
+   122.08,
+   76.58,
+   238.23
+  ],
+  "class": "person",
+  "annotation_id": 537,
+  "iou": 0.301,
+  "score": 0.6071,
+  "file": "000000000368.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 50,
+  "bbox": [
+   -0.0,
+   236.45,
+   119.66,
+   184.76
+  ],
+  "class": "person",
+  "annotation_id": 418,
+  "iou": 0.322,
+  "score": 0.5901,
+  "file": "000000000308.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 57,
+  "bbox": [
+   350.46,
+   77.31,
+   101.02,
+   65.61
+  ],
+  "class": "car",
+  "annotation_id": 484,
+  "score": 0.5724,
+  "file": "000000000328.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 18,
+  "bbox": [
+   513.13,
+   402.71,
+   126.87,
+   50.12
+  ],
+  "class": "book",
+  "annotation_id": 85,
+  "score": 0.5607,
+  "file": "000000000089.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 82,
+  "bbox": [
+   374.41,
+   221.09,
+   62.51,
+   98.7
+  ],
+  "class": "potted plant",
+  "annotation_id": 652,
+  "score": 0.5523,
+  "file": "000000000446.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 97,
+  "bbox": [
+   25.53,
+   97.9,
+   272.3,
+   196.11
+  ],
+  "class": "person",
+  "annotation_id": 707,
+  "iou": 0.349,
+  "score": 0.5509,
+  "file": "000000000529.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 50,
+  "bbox": [
+   45.74,
+   15.34,
+   162.97,
+   265.89
+  ],
+  "class": "person",
+  "annotation_id": 412,
+  "iou": 0.403,
+  "score": 0.5189,
+  "file": "000000000308.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 82,
+  "bbox": [
+   415.25,
+   276.54,
+   58.42,
+   84.78
+  ],
+  "class": "potted plant",
+  "annotation_id": 651,
+  "score": 0.4948,
+  "file": "000000000446.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 24,
+  "bbox": [
+   213.55,
+   49.56,
+   64.69,
+   70.6
+  ],
+  "class": "potted plant",
+  "annotation_id": 140,
+  "score": 0.4752,
+  "file": "000000000127.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 27,
+  "bbox": [
+   260.1,
+   175.12,
+   119.75,
+   357.96
+  ],
+  "class": "oven",
+  "annotation_id": 166,
+  "iou": 0.458,
+  "score": 0.4716,
+  "file": "000000000138.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 38,
+  "bbox": [
+   546.15,
+   251.57,
+   71.68,
+   80.61
+  ],
+  "class": "spoon",
+  "annotation_id": 272,
+  "iou": 0.453,
+  "score": 0.4641,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 52,
+  "bbox": [
+   469.94,
+   230.67,
+   44.01,
+   141.73
+  ],
+  "class": "elephant",
+  "annotation_id": 431,
+  "iou": 0.335,
+  "score": 0.4523,
+  "file": "000000000312.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   116.31,
+   327.06,
+   63.73,
+   62.17
+  ],
+  "class": "handbag",
+  "annotation_id": 470,
+  "score": 0.4426,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 118,
+  "bbox": [
+   260.32,
+   281.72,
+   62.0,
+   81.1
+  ],
+  "class": "teddy bear",
+  "annotation_id": 867,
+  "iou": 0.443,
+  "score": 0.4371,
+  "file": "000000000612.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 18,
+  "bbox": [
+   497.16,
+   365.19,
+   114.05,
+   33.7
+  ],
+  "class": "book",
+  "annotation_id": 84,
+  "score": 0.4359,
+  "file": "000000000089.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 72,
+  "bbox": [
+   -0.0,
+   294.57,
+   36.75,
+   71.88
+  ],
+  "class": "cup",
+  "annotation_id": 593,
+  "iou": 0.37,
+  "score": 0.4299,
+  "file": "000000000397.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 64,
+  "bbox": [
+   362.62,
+   137.3,
+   37.18,
+   98.08
+  ],
+  "class": "person",
+  "annotation_id": 538,
+  "score": 0.4246,
+  "file": "000000000368.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 53,
+  "bbox": [
+   227.26,
+   130.18,
+   89.26,
+   67.74
+  ],
+  "class": "umbrella",
+  "annotation_id": 443,
+  "iou": 0.435,
+  "score": 0.4241,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 41,
+  "bbox": [
+   134.45,
+   350.26,
+   49.78,
+   72.27
+  ],
+  "class": "potted plant",
+  "annotation_id": 331,
+  "score": 0.4217,
+  "file": "000000000241.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   331.56,
+   122.43,
+   72.05,
+   48.96
+  ],
+  "class": "book",
+  "annotation_id": 917,
+  "score": 0.4176,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 1,
+  "bbox": [
+   376.2,
+   40.36,
+   75.55,
+   46.53
+  ],
+  "class": "orange",
+  "annotation_id": 5,
+  "score": 0.4169,
+  "file": "000000000009.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 111,
+  "bbox": [
+   312.14,
+   275.26,
+   62.82,
+   51.58
+  ],
+  "class": "broccoli",
+  "annotation_id": 831,
+  "score": 0.4002,
+  "file": "000000000584.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 13,
+  "bbox": [
+   326.94,
+   97.05,
+   13.55,
+   25.93
+  ],
+  "class": "person",
+  "annotation_id": 58,
+  "iou": 0.351,
+  "score": 0.395,
+  "file": "000000000074.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 111,
+  "bbox": [
+   357.56,
+   187.21,
+   55.44,
+   54.8
+  ],
+  "class": "carrot",
+  "annotation_id": 843,
+  "score": 0.3876,
+  "file": "000000000584.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   403.21,
+   116.25,
+   48.01,
+   63.16
+  ],
+  "class": "book",
+  "annotation_id": 911,
+  "score": 0.3872,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 113,
+  "bbox": [
+   75.87,
+   295.01,
+   85.2,
+   11.57
+  ],
+  "class": "sink",
+  "annotation_id": 846,
+  "iou": 0.437,
+  "score": 0.3856,
+  "file": "000000000590.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 118,
+  "bbox": [
+   337.35,
+   178.43,
+   49.89,
+   57.59
+  ],
+  "class": "teddy bear",
+  "annotation_id": 875,
+  "score": 0.3769,
+  "file": "000000000612.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 63,
+  "bbox": [
+   261.02,
+   138.76,
+   52.1,
+   36.95
+  ],
+  "class": "person",
+  "annotation_id": 527,
+  "iou": 0.429,
+  "score": 0.3711,
+  "file": "000000000360.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 1,
+  "bbox": [
+   465.78,
+   38.97,
+   58.07,
+   46.67
+  ],
+  "class": "orange",
+  "annotation_id": 6,
+  "score": 0.366,
+  "file": "000000000009.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 98,
+  "bbox": [
+   28.68,
+   254.55,
+   68.03,
+   35.68
+  ],
+  "class": "tennis racket",
+  "annotation_id": 720,
+  "score": 0.3464,
+  "file": "000000000531.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 72,
+  "bbox": [
+   595.24,
+   404.53,
+   44.76,
+   52.1
+  ],
+  "class": "fork",
+  "annotation_id": 595,
+  "score": 0.3395,
+  "file": "000000000397.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   385.45,
+   34.08,
+   39.86,
+   55.17
+  ],
+  "class": "teddy bear",
+  "annotation_id": 925,
+  "score": 0.3297,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 94,
+  "bbox": [
+   15.1,
+   9.71,
+   36.68,
+   57.17
+  ],
+  "class": "traffic light",
+  "annotation_id": 692,
+  "score": 0.322,
+  "file": "000000000510.jpg"
+ },
+ {
+  "type": "loose_box",
+  "image_id": 24,
+  "bbox": [
+   104.35,
+   1.49,
+   28.49,
+   44.54
+  ],
+  "class": "umbrella",
+  "annotation_id": 156,
+  "iou": 0.489,
+  "score": 0.3204,
+  "file": "000000000127.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 22,
+  "bbox": [
+   274.18,
+   360.36,
+   16.85,
+   119.64
+  ],
+  "class": "knife",
+  "annotation_id": 101,
+  "score": 0.3157,
+  "file": "000000000110.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   3.33,
+   401.49,
+   100.92,
+   19.96
+  ],
+  "class": "chair",
+  "annotation_id": 461,
+  "score": 0.3156,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   93.06,
+   388.46,
+   59.77,
+   33.24
+  ],
+  "class": "handbag",
+  "annotation_id": 452,
+  "score": 0.3134,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 22,
+  "bbox": [
+   584.66,
+   100.54,
+   55.34,
+   35.65
+  ],
+  "class": "dining table",
+  "annotation_id": 115,
+  "score": 0.3123,
+  "file": "000000000110.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   274.61,
+   263.38,
+   46.82,
+   34.22
+  ],
+  "class": "oven",
+  "annotation_id": 237,
+  "score": 0.2814,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   211.05,
+   223.8,
+   63.22,
+   25.1
+  ],
+  "class": "chair",
+  "annotation_id": 466,
+  "score": 0.2801,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   233.05,
+   290.74,
+   76.67,
+   19.17
+  ],
+  "class": "chair",
+  "annotation_id": 465,
+  "score": 0.2696,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 25,
+  "bbox": [
+   525.34,
+   20.93,
+   47.95,
+   28.72
+  ],
+  "class": "teddy bear",
+  "annotation_id": 158,
+  "score": 0.2609,
+  "file": "000000000133.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 111,
+  "bbox": [
+   232.12,
+   142.31,
+   37.71,
+   35.98
+  ],
+  "class": "carrot",
+  "annotation_id": 837,
+  "score": 0.259,
+  "file": "000000000584.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 103,
+  "bbox": [
+   76.23,
+   191.66,
+   28.84,
+   44.78
+  ],
+  "class": "person",
+  "annotation_id": 783,
+  "score": 0.2527,
+  "file": "000000000544.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 14,
+  "bbox": [
+   41.55,
+   320.34,
+   50.54,
+   24.24
+  ],
+  "class": "skateboard",
+  "annotation_id": 65,
+  "score": 0.2461,
+  "file": "000000000077.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   216.27,
+   220.78,
+   51.22,
+   23.33
+  ],
+  "class": "person",
+  "annotation_id": 454,
+  "score": 0.2431,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 60,
+  "bbox": [
+   498.33,
+   284.91,
+   28.71,
+   39.92
+  ],
+  "class": "potted plant",
+  "annotation_id": 505,
+  "score": 0.238,
+  "file": "000000000349.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 102,
+  "bbox": [
+   281.51,
+   219.21,
+   14.66,
+   74.88
+  ],
+  "class": "person",
+  "annotation_id": 778,
+  "score": 0.233,
+  "file": "000000000542.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 106,
+  "bbox": [
+   13.52,
+   235.62,
+   47.74,
+   22.44
+  ],
+  "class": "chair",
+  "annotation_id": 814,
+  "score": 0.2301,
+  "file": "000000000564.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   115.3,
+   340.83,
+   40.0,
+   25.45
+  ],
+  "class": "broccoli",
+  "annotation_id": 294,
+  "score": 0.2243,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   300.73,
+   182.05,
+   26.43,
+   33.29
+  ],
+  "class": "person",
+  "annotation_id": 455,
+  "score": 0.2086,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 82,
+  "bbox": [
+   37.33,
+   164.59,
+   28.41,
+   30.2
+  ],
+  "class": "book",
+  "annotation_id": 647,
+  "score": 0.206,
+  "file": "000000000446.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   462.6,
+   401.48,
+   26.37,
+   31.69
+  ],
+  "class": "carrot",
+  "annotation_id": 286,
+  "score": 0.2033,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 24,
+  "bbox": [
+   444.17,
+   8.67,
+   22.75,
+   35.75
+  ],
+  "class": "person",
+  "annotation_id": 152,
+  "score": 0.2005,
+  "file": "000000000127.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 118,
+  "bbox": [
+   328.17,
+   242.38,
+   43.17,
+   17.64
+  ],
+  "class": "teddy bear",
+  "annotation_id": 872,
+  "score": 0.194,
+  "file": "000000000612.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 85,
+  "bbox": [
+   211.03,
+   155.14,
+   16.21,
+   44.98
+  ],
+  "class": "person",
+  "annotation_id": 661,
+  "score": 0.1899,
+  "file": "000000000471.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 48,
+  "bbox": [
+   403.99,
+   367.62,
+   32.19,
+   21.11
+  ],
+  "class": "spoon",
+  "annotation_id": 402,
+  "score": 0.1833,
+  "file": "000000000294.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 126,
+  "bbox": [
+   26.91,
+   207.55,
+   29.39,
+   23.0
+  ],
+  "class": "person",
+  "annotation_id": 905,
+  "score": 0.1828,
+  "file": "000000000641.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 45,
+  "bbox": [
+   17.29,
+   142.16,
+   23.67,
+   27.85
+  ],
+  "class": "person",
+  "annotation_id": 375,
+  "score": 0.1805,
+  "file": "000000000260.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   98.39,
+   357.09,
+   36.08,
+   17.73
+  ],
+  "class": "mouse",
+  "annotation_id": 921,
+  "score": 0.1778,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 69,
+  "bbox": [
+   41.34,
+   172.71,
+   14.07,
+   44.32
+  ],
+  "class": "person",
+  "annotation_id": 567,
+  "score": 0.1756,
+  "file": "000000000389.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 102,
+  "bbox": [
+   483.33,
+   262.54,
+   20.2,
+   29.96
+  ],
+  "class": "handbag",
+  "annotation_id": 776,
+  "score": 0.173,
+  "file": "000000000542.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   384.71,
+   274.6,
+   37.66,
+   15.92
+  ],
+  "class": "kite",
+  "annotation_id": 200,
+  "score": 0.1722,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   506.25,
+   221.5,
+   56.15,
+   10.53
+  ],
+  "class": "bowl",
+  "annotation_id": 235,
+  "score": 0.171,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 64,
+  "bbox": [
+   214.14,
+   120.26,
+   19.92,
+   29.66
+  ],
+  "class": "person",
+  "annotation_id": 541,
+  "score": 0.1709,
+  "file": "000000000368.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   288.99,
+   290.28,
+   17.52,
+   33.3
+  ],
+  "class": "broccoli",
+  "annotation_id": 303,
+  "score": 0.1698,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 88,
+  "bbox": [
+   498.82,
+   278.46,
+   23.05,
+   25.31
+  ],
+  "class": "bottle",
+  "annotation_id": 669,
+  "score": 0.1698,
+  "file": "000000000486.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   199.46,
+   254.35,
+   18.25,
+   31.59
+  ],
+  "class": "broccoli",
+  "annotation_id": 283,
+  "score": 0.1688,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 63,
+  "bbox": [
+   97.99,
+   273.39,
+   26.6,
+   21.41
+  ],
+  "class": "person",
+  "annotation_id": 528,
+  "score": 0.1678,
+  "file": "000000000360.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   537.16,
+   328.86,
+   14.08,
+   39.82
+  ],
+  "class": "person",
+  "annotation_id": 367,
+  "score": 0.1665,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 100,
+  "bbox": [
+   343.78,
+   235.32,
+   45.57,
+   12.3
+  ],
+  "class": "handbag",
+  "annotation_id": 737,
+  "score": 0.1665,
+  "file": "000000000536.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   325.41,
+   172.63,
+   15.15,
+   36.46
+  ],
+  "class": "person",
+  "annotation_id": 458,
+  "score": 0.1653,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   87.57,
+   359.97,
+   21.84,
+   24.85
+  ],
+  "class": "truck",
+  "annotation_id": 747,
+  "score": 0.1638,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 107,
+  "bbox": [
+   170.12,
+   216.94,
+   16.66,
+   32.58
+  ],
+  "class": "kite",
+  "annotation_id": 822,
+  "score": 0.1638,
+  "file": "000000000569.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 48,
+  "bbox": [
+   392.56,
+   299.36,
+   16.54,
+   32.35
+  ],
+  "class": "spoon",
+  "annotation_id": 403,
+  "score": 0.1626,
+  "file": "000000000294.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 102,
+  "bbox": [
+   441.12,
+   127.42,
+   19.7,
+   26.26
+  ],
+  "class": "person",
+  "annotation_id": 777,
+  "score": 0.1599,
+  "file": "000000000542.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   420.82,
+   373.65,
+   22.39,
+   22.39
+  ],
+  "class": "carrot",
+  "annotation_id": 299,
+  "score": 0.1574,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   250.3,
+   325.7,
+   24.42,
+   20.53
+  ],
+  "class": "broccoli",
+  "annotation_id": 302,
+  "score": 0.1574,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   102.67,
+   358.57,
+   41.39,
+   11.77
+  ],
+  "class": "handbag",
+  "annotation_id": 469,
+  "score": 0.1552,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 103,
+  "bbox": [
+   512.31,
+   203.13,
+   16.39,
+   29.72
+  ],
+  "class": "person",
+  "annotation_id": 794,
+  "score": 0.1552,
+  "file": "000000000544.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 102,
+  "bbox": [
+   189.92,
+   265.6,
+   18.25,
+   26.29
+  ],
+  "class": "handbag",
+  "annotation_id": 774,
+  "score": 0.154,
+  "file": "000000000542.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 103,
+  "bbox": [
+   544.81,
+   211.75,
+   21.74,
+   21.0
+  ],
+  "class": "person",
+  "annotation_id": 788,
+  "score": 0.1502,
+  "file": "000000000544.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 23,
+  "bbox": [
+   195.73,
+   140.4,
+   20.06,
+   21.64
+  ],
+  "class": "cup",
+  "annotation_id": 136,
+  "score": 0.1465,
+  "file": "000000000113.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   415.04,
+   417.75,
+   13.64,
+   31.75
+  ],
+  "class": "carrot",
+  "annotation_id": 287,
+  "score": 0.1463,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   347.25,
+   121.84,
+   8.79,
+   48.91
+  ],
+  "class": "book",
+  "annotation_id": 916,
+  "score": 0.1458,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 22,
+  "bbox": [
+   263.06,
+   0.74,
+   14.19,
+   28.66
+  ],
+  "class": "person",
+  "annotation_id": 116,
+  "score": 0.1418,
+  "file": "000000000110.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 23,
+  "bbox": [
+   347.22,
+   159.86,
+   21.68,
+   18.76
+  ],
+  "class": "cup",
+  "annotation_id": 126,
+  "score": 0.1418,
+  "file": "000000000113.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 82,
+  "bbox": [
+   82.61,
+   63.58,
+   13.81,
+   28.83
+  ],
+  "class": "book",
+  "annotation_id": 649,
+  "score": 0.1403,
+  "file": "000000000446.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 10,
+  "bbox": [
+   467.82,
+   216.93,
+   27.75,
+   14.15
+  ],
+  "class": "car",
+  "annotation_id": 35,
+  "score": 0.1393,
+  "file": "000000000071.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 76,
+  "bbox": [
+   329.94,
+   202.72,
+   33.35,
+   11.72
+  ],
+  "class": "car",
+  "annotation_id": 613,
+  "score": 0.139,
+  "file": "000000000419.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 126,
+  "bbox": [
+   565.25,
+   265.02,
+   17.49,
+   21.82
+  ],
+  "class": "bicycle",
+  "annotation_id": 897,
+  "score": 0.1374,
+  "file": "000000000641.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 14,
+  "bbox": [
+   355.43,
+   141.19,
+   24.06,
+   15.04
+  ],
+  "class": "skateboard",
+  "annotation_id": 69,
+  "score": 0.1338,
+  "file": "000000000077.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 48,
+  "bbox": [
+   415.57,
+   349.85,
+   15.31,
+   23.55
+  ],
+  "class": "spoon",
+  "annotation_id": 388,
+  "score": 0.1335,
+  "file": "000000000294.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 88,
+  "bbox": [
+   223.65,
+   192.28,
+   6.92,
+   51.96
+  ],
+  "class": "knife",
+  "annotation_id": 668,
+  "score": 0.1333,
+  "file": "000000000486.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   473.61,
+   320.43,
+   24.78,
+   13.95
+  ],
+  "class": "truck",
+  "annotation_id": 364,
+  "score": 0.1307,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   506.83,
+   212.69,
+   55.62,
+   6.07
+  ],
+  "class": "bowl",
+  "annotation_id": 250,
+  "score": 0.1292,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   169.77,
+   203.22,
+   17.75,
+   18.85
+  ],
+  "class": "cup",
+  "annotation_id": 245,
+  "score": 0.1286,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 99,
+  "bbox": [
+   221.34,
+   212.83,
+   17.99,
+   18.39
+  ],
+  "class": "person",
+  "annotation_id": 726,
+  "score": 0.1279,
+  "file": "000000000532.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   208.91,
+   341.48,
+   11.21,
+   29.05
+  ],
+  "class": "handbag",
+  "annotation_id": 371,
+  "score": 0.1269,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 48,
+  "bbox": [
+   608.51,
+   251.83,
+   7.67,
+   40.75
+  ],
+  "class": "fork",
+  "annotation_id": 390,
+  "score": 0.1243,
+  "file": "000000000294.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   133.77,
+   233.33,
+   15.32,
+   20.21
+  ],
+  "class": "cup",
+  "annotation_id": 246,
+  "score": 0.1237,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 10,
+  "bbox": [
+   479.15,
+   220.0,
+   23.93,
+   12.65
+  ],
+  "class": "car",
+  "annotation_id": 45,
+  "score": 0.1223,
+  "file": "000000000071.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 22,
+  "bbox": [
+   413.54,
+   78.74,
+   22.89,
+   12.79
+  ],
+  "class": "chair",
+  "annotation_id": 114,
+  "score": 0.1203,
+  "file": "000000000110.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   86.26,
+   94.92,
+   55.56,
+   5.27
+  ],
+  "class": "book",
+  "annotation_id": 923,
+  "score": 0.1203,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   87.59,
+   90.6,
+   54.76,
+   5.27
+  ],
+  "class": "book",
+  "annotation_id": 922,
+  "score": 0.1194,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 13,
+  "bbox": [
+   282.65,
+   103.41,
+   11.69,
+   24.25
+  ],
+  "class": "person",
+  "annotation_id": 62,
+  "score": 0.1184,
+  "file": "000000000074.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 61,
+  "bbox": [
+   568.15,
+   29.27,
+   11.87,
+   23.74
+  ],
+  "class": "person",
+  "annotation_id": 521,
+  "score": 0.118,
+  "file": "000000000357.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   88.9,
+   105.0,
+   53.72,
+   5.2
+  ],
+  "class": "book",
+  "annotation_id": 926,
+  "score": 0.1175,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   358.28,
+   122.3,
+   5.8,
+   47.35
+  ],
+  "class": "book",
+  "annotation_id": 910,
+  "score": 0.1165,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   509.26,
+   215.43,
+   52.03,
+   5.24
+  ],
+  "class": "bowl",
+  "annotation_id": 249,
+  "score": 0.1161,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 74,
+  "bbox": [
+   272.71,
+   355.56,
+   24.7,
+   11.02
+  ],
+  "class": "boat",
+  "annotation_id": 604,
+  "score": 0.116,
+  "file": "000000000404.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 82,
+  "bbox": [
+   31.86,
+   164.28,
+   9.26,
+   28.88
+  ],
+  "class": "book",
+  "annotation_id": 645,
+  "score": 0.115,
+  "file": "000000000446.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   452.83,
+   385.58,
+   13.42,
+   19.85
+  ],
+  "class": "bus",
+  "annotation_id": 760,
+  "score": 0.1148,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   88.63,
+   100.37,
+   53.73,
+   4.74
+  ],
+  "class": "book",
+  "annotation_id": 924,
+  "score": 0.1122,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 61,
+  "bbox": [
+   545.19,
+   21.04,
+   9.65,
+   26.16
+  ],
+  "class": "person",
+  "annotation_id": 518,
+  "score": 0.1117,
+  "file": "000000000357.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 127,
+  "bbox": [
+   337.67,
+   122.83,
+   5.11,
+   48.88
+  ],
+  "class": "book",
+  "annotation_id": 913,
+  "score": 0.1111,
+  "file": "000000000643.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 82,
+  "bbox": [
+   26.98,
+   164.21,
+   8.4,
+   29.31
+  ],
+  "class": "book",
+  "annotation_id": 646,
+  "score": 0.1103,
+  "file": "000000000446.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   416.87,
+   203.87,
+   23.42,
+   10.33
+  ],
+  "class": "bus",
+  "annotation_id": 757,
+  "score": 0.1094,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 99,
+  "bbox": [
+   154.41,
+   216.47,
+   12.27,
+   19.66
+  ],
+  "class": "person",
+  "annotation_id": 727,
+  "score": 0.1092,
+  "file": "000000000532.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   293.24,
+   208.28,
+   22.45,
+   10.71
+  ],
+  "class": "kite",
+  "annotation_id": 192,
+  "score": 0.109,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   505.14,
+   219.24,
+   56.89,
+   4.21
+  ],
+  "class": "bowl",
+  "annotation_id": 248,
+  "score": 0.1088,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   150.98,
+   262.69,
+   16.43,
+   13.92
+  ],
+  "class": "broccoli",
+  "annotation_id": 304,
+  "score": 0.1063,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   208.47,
+   340.87,
+   11.3,
+   19.58
+  ],
+  "class": "backpack",
+  "annotation_id": 359,
+  "score": 0.1046,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   89.93,
+   177.97,
+   15.03,
+   14.65
+  ],
+  "class": "traffic light",
+  "annotation_id": 365,
+  "score": 0.1043,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   434.1,
+   446.58,
+   20.64,
+   10.6
+  ],
+  "class": "carrot",
+  "annotation_id": 300,
+  "score": 0.104,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 10,
+  "bbox": [
+   460.42,
+   217.18,
+   18.8,
+   11.6
+  ],
+  "class": "car",
+  "annotation_id": 50,
+  "score": 0.1038,
+  "file": "000000000071.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 39,
+  "bbox": [
+   585.9,
+   194.45,
+   11.74,
+   17.92
+  ],
+  "class": "person",
+  "annotation_id": 312,
+  "score": 0.102,
+  "file": "000000000201.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 76,
+  "bbox": [
+   434.22,
+   202.49,
+   14.6,
+   14.37
+  ],
+  "class": "car",
+  "annotation_id": 611,
+  "score": 0.1018,
+  "file": "000000000419.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   220.06,
+   313.45,
+   7.64,
+   27.21
+  ],
+  "class": "person",
+  "annotation_id": 206,
+  "score": 0.1014,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 10,
+  "bbox": [
+   436.9,
+   217.83,
+   23.32,
+   8.62
+  ],
+  "class": "car",
+  "annotation_id": 37,
+  "score": 0.0997,
+  "file": "000000000071.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   401.74,
+   325.7,
+   14.7,
+   12.96
+  ],
+  "class": "person",
+  "annotation_id": 188,
+  "score": 0.097,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 71,
+  "bbox": [
+   619.05,
+   305.74,
+   15.83,
+   11.59
+  ],
+  "class": "cell phone",
+  "annotation_id": 583,
+  "score": 0.0952,
+  "file": "000000000395.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   577.34,
+   377.01,
+   12.18,
+   15.03
+  ],
+  "class": "carrot",
+  "annotation_id": 296,
+  "score": 0.0951,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 38,
+  "bbox": [
+   526.71,
+   129.89,
+   19.64,
+   9.29
+  ],
+  "class": "spoon",
+  "annotation_id": 301,
+  "score": 0.095,
+  "file": "000000000196.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 76,
+  "bbox": [
+   529.32,
+   203.3,
+   16.37,
+   10.99
+  ],
+  "class": "car",
+  "annotation_id": 612,
+  "score": 0.0943,
+  "file": "000000000419.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   415.11,
+   131.22,
+   10.65,
+   16.86
+  ],
+  "class": "bottle",
+  "annotation_id": 223,
+  "score": 0.0942,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 10,
+  "bbox": [
+   362.36,
+   197.28,
+   24.31,
+   7.07
+  ],
+  "class": "truck",
+  "annotation_id": 43,
+  "score": 0.0922,
+  "file": "000000000071.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 61,
+  "bbox": [
+   580.99,
+   32.19,
+   6.72,
+   23.92
+  ],
+  "class": "person",
+  "annotation_id": 522,
+  "score": 0.0891,
+  "file": "000000000357.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 10,
+  "bbox": [
+   366.69,
+   196.95,
+   19.7,
+   7.81
+  ],
+  "class": "car",
+  "annotation_id": 47,
+  "score": 0.0872,
+  "file": "000000000071.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 67,
+  "bbox": [
+   365.03,
+   496.98,
+   21.25,
+   7.12
+  ],
+  "class": "remote",
+  "annotation_id": 553,
+  "score": 0.0865,
+  "file": "000000000384.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   329.48,
+   192.46,
+   11.1,
+   13.63
+  ],
+  "class": "truck",
+  "annotation_id": 758,
+  "score": 0.0865,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 88,
+  "bbox": [
+   83.06,
+   219.17,
+   5.12,
+   29.08
+  ],
+  "class": "bottle",
+  "annotation_id": 670,
+  "score": 0.0858,
+  "file": "000000000486.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   218.07,
+   348.96,
+   11.32,
+   12.79
+  ],
+  "class": "car",
+  "annotation_id": 756,
+  "score": 0.0846,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   256.35,
+   321.38,
+   19.45,
+   7.21
+  ],
+  "class": "car",
+  "annotation_id": 198,
+  "score": 0.0833,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   505.95,
+   211.57,
+   29.18,
+   4.68
+  ],
+  "class": "bowl",
+  "annotation_id": 247,
+  "score": 0.0822,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 7,
+  "bbox": [
+   346.76,
+   333.4,
+   14.8,
+   9.22
+  ],
+  "class": "person",
+  "annotation_id": 25,
+  "score": 0.0821,
+  "file": "000000000049.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 61,
+  "bbox": [
+   556.03,
+   23.96,
+   13.89,
+   9.67
+  ],
+  "class": "person",
+  "annotation_id": 517,
+  "score": 0.0815,
+  "file": "000000000357.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 126,
+  "bbox": [
+   463.68,
+   225.62,
+   5.04,
+   26.32
+  ],
+  "class": "person",
+  "annotation_id": 903,
+  "score": 0.081,
+  "file": "000000000641.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 104,
+  "bbox": [
+   219.44,
+   152.46,
+   29.76,
+   4.38
+  ],
+  "class": "sink",
+  "annotation_id": 798,
+  "score": 0.0803,
+  "file": "000000000560.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   227.37,
+   296.5,
+   11.3,
+   11.39
+  ],
+  "class": "traffic light",
+  "annotation_id": 356,
+  "score": 0.0798,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 126,
+  "bbox": [
+   596.87,
+   232.88,
+   9.74,
+   13.22
+  ],
+  "class": "person",
+  "annotation_id": 901,
+  "score": 0.0798,
+  "file": "000000000641.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   362.88,
+   171.41,
+   13.36,
+   9.05
+  ],
+  "class": "bowl",
+  "annotation_id": 251,
+  "score": 0.0773,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 42,
+  "bbox": [
+   503.75,
+   169.88,
+   15.58,
+   7.7
+  ],
+  "class": "car",
+  "annotation_id": 339,
+  "score": 0.077,
+  "file": "000000000247.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 10,
+  "bbox": [
+   499.88,
+   219.18,
+   19.18,
+   6.21
+  ],
+  "class": "car",
+  "annotation_id": 49,
+  "score": 0.0767,
+  "file": "000000000071.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 112,
+  "bbox": [
+   463.86,
+   229.41,
+   18.75,
+   6.3
+  ],
+  "class": "frisbee",
+  "annotation_id": 844,
+  "score": 0.0764,
+  "file": "000000000589.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 67,
+  "bbox": [
+   100.98,
+   464.68,
+   12.04,
+   9.63
+  ],
+  "class": "mouse",
+  "annotation_id": 552,
+  "score": 0.0757,
+  "file": "000000000384.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 82,
+  "bbox": [
+   70.35,
+   170.57,
+   7.22,
+   15.71
+  ],
+  "class": "book",
+  "annotation_id": 644,
+  "score": 0.0749,
+  "file": "000000000446.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 48,
+  "bbox": [
+   623.23,
+   50.49,
+   4.79,
+   22.57
+  ],
+  "class": "spoon",
+  "annotation_id": 406,
+  "score": 0.0731,
+  "file": "000000000294.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   611.09,
+   309.65,
+   9.6,
+   10.91
+  ],
+  "class": "car",
+  "annotation_id": 743,
+  "score": 0.072,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 126,
+  "bbox": [
+   606.61,
+   231.89,
+   7.13,
+   14.45
+  ],
+  "class": "person",
+  "annotation_id": 904,
+  "score": 0.0714,
+  "file": "000000000641.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   301.98,
+   260.82,
+   7.09,
+   14.18
+  ],
+  "class": "traffic light",
+  "annotation_id": 368,
+  "score": 0.0705,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 98,
+  "bbox": [
+   628.66,
+   266.12,
+   10.49,
+   9.56
+  ],
+  "class": "bicycle",
+  "annotation_id": 722,
+  "score": 0.0704,
+  "file": "000000000531.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 100,
+  "bbox": [
+   361.35,
+   224.65,
+   8.04,
+   12.47
+  ],
+  "class": "cell phone",
+  "annotation_id": 741,
+  "score": 0.0704,
+  "file": "000000000536.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 21,
+  "bbox": [
+   74.56,
+   197.85,
+   6.29,
+   15.28
+  ],
+  "class": "person",
+  "annotation_id": 96,
+  "score": 0.0689,
+  "file": "000000000109.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   121.6,
+   364.68,
+   10.02,
+   9.5
+  ],
+  "class": "car",
+  "annotation_id": 752,
+  "score": 0.0686,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   172.32,
+   366.29,
+   9.91,
+   9.55
+  ],
+  "class": "car",
+  "annotation_id": 742,
+  "score": 0.0684,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 61,
+  "bbox": [
+   596.85,
+   8.21,
+   8.96,
+   10.15
+  ],
+  "class": "person",
+  "annotation_id": 519,
+  "score": 0.0671,
+  "file": "000000000357.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 10,
+  "bbox": [
+   601.86,
+   216.64,
+   16.72,
+   5.42
+  ],
+  "class": "car",
+  "annotation_id": 41,
+  "score": 0.0669,
+  "file": "000000000071.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   339.42,
+   316.81,
+   6.88,
+   13.08
+  ],
+  "class": "person",
+  "annotation_id": 186,
+  "score": 0.0667,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 89,
+  "bbox": [
+   562.51,
+   253.32,
+   10.5,
+   7.99
+  ],
+  "class": "baseball glove",
+  "annotation_id": 678,
+  "score": 0.0644,
+  "file": "000000000488.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 69,
+  "bbox": [
+   517.46,
+   269.94,
+   8.41,
+   9.63
+  ],
+  "class": "person",
+  "annotation_id": 574,
+  "score": 0.0633,
+  "file": "000000000389.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   295.6,
+   261.4,
+   6.39,
+   12.2
+  ],
+  "class": "traffic light",
+  "annotation_id": 369,
+  "score": 0.0621,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   131.93,
+   372.34,
+   8.2,
+   9.19
+  ],
+  "class": "car",
+  "annotation_id": 751,
+  "score": 0.061,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   538.45,
+   315.99,
+   5.09,
+   14.72
+  ],
+  "class": "person",
+  "annotation_id": 194,
+  "score": 0.0609,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 53,
+  "bbox": [
+   587.28,
+   155.77,
+   5.79,
+   12.95
+  ],
+  "class": "person",
+  "annotation_id": 456,
+  "score": 0.0609,
+  "file": "000000000315.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   93.13,
+   344.24,
+   5.88,
+   12.48
+  ],
+  "class": "handbag",
+  "annotation_id": 366,
+  "score": 0.0602,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   544.7,
+   317.64,
+   4.45,
+   16.29
+  ],
+  "class": "person",
+  "annotation_id": 202,
+  "score": 0.0599,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 10,
+  "bbox": [
+   387.49,
+   200.79,
+   16.01,
+   4.29
+  ],
+  "class": "car",
+  "annotation_id": 46,
+  "score": 0.0583,
+  "file": "000000000071.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   28.93,
+   276.6,
+   5.82,
+   11.76
+  ],
+  "class": "traffic light",
+  "annotation_id": 358,
+  "score": 0.0582,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 88,
+  "bbox": [
+   235.42,
+   200.87,
+   3.9,
+   16.53
+  ],
+  "class": "knife",
+  "annotation_id": 671,
+  "score": 0.0565,
+  "file": "000000000486.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 61,
+  "bbox": [
+   76.74,
+   97.16,
+   6.97,
+   9.21
+  ],
+  "class": "baseball glove",
+  "annotation_id": 508,
+  "score": 0.0563,
+  "file": "000000000357.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 104,
+  "bbox": [
+   160.88,
+   188.12,
+   10.5,
+   5.84
+  ],
+  "class": "cell phone",
+  "annotation_id": 797,
+  "score": 0.0551,
+  "file": "000000000560.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 67,
+  "bbox": [
+   148.13,
+   544.2,
+   10.38,
+   5.61
+  ],
+  "class": "remote",
+  "annotation_id": 556,
+  "score": 0.0537,
+  "file": "000000000384.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   278.56,
+   311.71,
+   9.7,
+   5.33
+  ],
+  "class": "car",
+  "annotation_id": 195,
+  "score": 0.0506,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 34,
+  "bbox": [
+   506.11,
+   146.68,
+   6.26,
+   8.2
+  ],
+  "class": "cup",
+  "annotation_id": 244,
+  "score": 0.0504,
+  "file": "000000000164.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 42,
+  "bbox": [
+   544.07,
+   172.31,
+   8.12,
+   6.17
+  ],
+  "class": "car",
+  "annotation_id": 336,
+  "score": 0.0498,
+  "file": "000000000247.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   311.27,
+   316.86,
+   10.49,
+   4.73
+  ],
+  "class": "car",
+  "annotation_id": 196,
+  "score": 0.0495,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 42,
+  "bbox": [
+   533.66,
+   171.51,
+   7.45,
+   6.6
+  ],
+  "class": "car",
+  "annotation_id": 337,
+  "score": 0.0493,
+  "file": "000000000247.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 76,
+  "bbox": [
+   124.23,
+   91.39,
+   6.54,
+   7.19
+  ],
+  "class": "sports ball",
+  "annotation_id": 609,
+  "score": 0.0482,
+  "file": "000000000419.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   52.36,
+   191.96,
+   7.4,
+   6.06
+  ],
+  "class": "car",
+  "annotation_id": 755,
+  "score": 0.0471,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   586.44,
+   321.28,
+   4.52,
+   9.88
+  ],
+  "class": "person",
+  "annotation_id": 203,
+  "score": 0.047,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   27.58,
+   303.1,
+   5.69,
+   7.11
+  ],
+  "class": "traffic light",
+  "annotation_id": 357,
+  "score": 0.0447,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 21,
+  "bbox": [
+   548.02,
+   249.59,
+   4.55,
+   8.11
+  ],
+  "class": "person",
+  "annotation_id": 93,
+  "score": 0.0427,
+  "file": "000000000109.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 31,
+  "bbox": [
+   295.02,
+   316.51,
+   8.6,
+   4.14
+  ],
+  "class": "car",
+  "annotation_id": 197,
+  "score": 0.042,
+  "file": "000000000149.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 89,
+  "bbox": [
+   224.36,
+   181.86,
+   4.42,
+   8.01
+  ],
+  "class": "person",
+  "annotation_id": 682,
+  "score": 0.0418,
+  "file": "000000000488.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   311.55,
+   199.51,
+   4.71,
+   6.15
+  ],
+  "class": "car",
+  "annotation_id": 754,
+  "score": 0.0378,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   472.6,
+   340.88,
+   6.14,
+   4.6
+  ],
+  "class": "handbag",
+  "annotation_id": 372,
+  "score": 0.0374,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 61,
+  "bbox": [
+   279.48,
+   25.03,
+   5.46,
+   4.72
+  ],
+  "class": "baseball glove",
+  "annotation_id": 509,
+  "score": 0.0357,
+  "file": "000000000357.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   291.44,
+   182.33,
+   5.67,
+   4.43
+  ],
+  "class": "car",
+  "annotation_id": 759,
+  "score": 0.0352,
+  "file": "000000000540.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 44,
+  "bbox": [
+   55.4,
+   299.17,
+   4.88,
+   4.3
+  ],
+  "class": "traffic light",
+  "annotation_id": 370,
+  "score": 0.0322,
+  "file": "000000000257.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 62,
+  "bbox": [
+   278.48,
+   293.48,
+   4.46,
+   4.11
+  ],
+  "class": "traffic light",
+  "annotation_id": 525,
+  "score": 0.0301,
+  "file": "000000000359.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 98,
+  "bbox": [
+   253.06,
+   269.04,
+   4.33,
+   4.23
+  ],
+  "class": "tennis racket",
+  "annotation_id": 721,
+  "score": 0.0301,
+  "file": "000000000531.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 102,
+  "bbox": [
+   466.93,
+   224.52,
+   1.23,
+   10.14
+  ],
+  "class": "tie",
+  "annotation_id": 775,
+  "score": 0.0248,
+  "file": "000000000542.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 98,
+  "bbox": [
+   270.75,
+   294.6,
+   1.86,
+   2.76
+  ],
+  "class": "sports ball",
+  "annotation_id": 713,
+  "score": 0.0159,
+  "file": "000000000531.jpg"
+ },
+ {
+  "type": "spurious_label",
+  "image_id": 101,
+  "bbox": [
+   253.67,
+   146.63,
+   1.81,
+   1.93
+  ],
+  "class": "traffic light",
+  "annotation_id": 748,
+  "score": 0.0131,
+  "file": "000000000540.jpg"
+ }
+]

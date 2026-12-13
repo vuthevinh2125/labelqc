@@ -1,0 +1,33 @@
+{
+ "coco128": {
+  "images": 128,
+  "human_boxes": 929,
+  "suspects": 227,
+  "by_type": {
+   "spurious_label": 197,
+   "missing_label": 11,
+   "wrong_class": 4,
+   "loose_box": 15
+  }
+ },
+ "pills": {
+  "images": 507,
+  "human_boxes": 5594,
+  "fold_map50_map50_95": [
+   [
+    0.9753,
+    0.8014
+   ],
+   [
+    0.9727,
+    0.7937
+   ]
+  ],
+  "suspects": 165,
+  "by_type": {
+   "missing_label": 79,
+   "spurious_label": 73,
+   "loose_box": 13
+  }
+ }
+}

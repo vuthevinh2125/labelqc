@@ -1,0 +1,306 @@
+{
+ "TUD-Campus": {
+  "frames": 71,
+  "gt_tracks": 8,
+  "tracker_tracks": 13,
+  "events": {
+   "miss": 150,
+   "false_pos": 13,
+   "track_hop": 3,
+   "id_switch": 7,
+   "fragment": 7
+  },
+  "basic_checks": {
+   "flags": 0,
+   "by_type": {},
+   "confirmed": 0,
+   "confirmed_by_type": {},
+   "errors_caught": 0,
+   "errors": 17,
+   "flags_detail": []
+  },
+  "with_mid_image": {
+   "flags": 12,
+   "by_type": {
+    "mid_image_end": 5,
+    "mid_image_start": 7
+   },
+   "confirmed": 9,
+   "confirmed_by_type": {
+    "mid_image_end": 3,
+    "mid_image_start": 6
+   },
+   "errors_caught": 11,
+   "errors": 17,
+   "flags_detail": [
+    {
+     "type": "mid_image_end",
+     "track_id": 3,
+     "frame": 13,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": []
+    },
+    {
+     "type": "mid_image_end",
+     "track_id": 6,
+     "frame": 25,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": [
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_end",
+     "track_id": 13,
+     "frame": 7,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": []
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 7,
+     "frame": 16,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": []
+    },
+    {
+     "type": "mid_image_end",
+     "track_id": 7,
+     "frame": 27,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": [
+      "false_pos",
+      "fragment"
+     ]
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 11,
+     "frame": 24,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "fragment",
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 4,
+     "frame": 26,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 8,
+     "frame": 33,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "fragment",
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_end",
+     "track_id": 8,
+     "frame": 40,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": [
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 2,
+     "frame": 38,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "fragment",
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 5,
+     "frame": 41,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 1,
+     "frame": 49,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "fragment",
+      "id_switch"
+     ]
+    }
+   ]
+  },
+  "flags_on_ground_truth": {
+   "flags": 2,
+   "by_type": {
+    "mid_image_end": 1,
+    "mid_image_start": 1
+   },
+   "detail": [
+    {
+     "type": "mid_image_end",
+     "track_id": 6,
+     "frame": 9,
+     "detail": "track ends away from the image edges"
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 8,
+     "frame": 47,
+     "detail": "track starts away from the image edges"
+    }
+   ]
+  }
+ },
+ "TUD-Stadtmitte": {
+  "frames": 179,
+  "gt_tracks": 10,
+  "tracker_tracks": 12,
+  "events": {
+   "miss": 452,
+   "false_pos": 45,
+   "id_switch": 7,
+   "track_hop": 5,
+   "fragment": 6
+  },
+  "basic_checks": {
+   "flags": 0,
+   "by_type": {},
+   "confirmed": 0,
+   "confirmed_by_type": {},
+   "errors_caught": 0,
+   "errors": 18,
+   "flags_detail": []
+  },
+  "with_mid_image": {
+   "flags": 11,
+   "by_type": {
+    "mid_image_end": 5,
+    "mid_image_start": 6
+   },
+   "confirmed": 8,
+   "confirmed_by_type": {
+    "mid_image_end": 2,
+    "mid_image_start": 6
+   },
+   "errors_caught": 6,
+   "errors": 18,
+   "flags_detail": [
+    {
+     "type": "mid_image_end",
+     "track_id": 3,
+     "frame": 53,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": [
+      "false_pos",
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_end",
+     "track_id": 5,
+     "frame": 85,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": []
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 11,
+     "frame": 9,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "false_pos"
+     ]
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 2,
+     "frame": 67,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "fragment",
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_end",
+     "track_id": 2,
+     "frame": 149,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": []
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 12,
+     "frame": 100,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "false_pos",
+      "fragment",
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_end",
+     "track_id": 12,
+     "frame": 172,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": [
+      "id_switch"
+     ]
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 9,
+     "frame": 103,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "false_pos"
+     ]
+    },
+    {
+     "type": "mid_image_end",
+     "track_id": 9,
+     "frame": 111,
+     "detail": "track ends away from the image edges",
+     "confirmed_by": []
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 10,
+     "frame": 112,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "false_pos"
+     ]
+    },
+    {
+     "type": "mid_image_start",
+     "track_id": 7,
+     "frame": 173,
+     "detail": "track starts away from the image edges",
+     "confirmed_by": [
+      "id_switch"
+     ]
+    }
+   ]
+  },
+  "flags_on_ground_truth": {
+   "flags": 0,
+   "by_type": {},
+   "detail": []
+  }
+ }
+}

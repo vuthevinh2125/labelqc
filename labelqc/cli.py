@@ -80,6 +80,7 @@ def main(argv=None):
     t = sub.add_parser("tracks", help="check tracking labels (MOT-style CSV)")
     t.add_argument("file")
     t.add_argument("--min-track-len", type=int, default=5)
+    t.add_argument("--size", help="frame size WxH, e.g. 640x480: also flags tracks that start or end mid-image")
     t.add_argument("--out")
 
     k = sub.add_parser("cuboids", help="check KITTI 3D cuboid labels (needs numpy)")
@@ -127,7 +128,10 @@ def main(argv=None):
         return 0
     if args.cmd == "tracks":
         from .tracking import check_tracks, load_mot, tracks_markdown
-        res = check_tracks(load_mot(args.file), {"min_track_len": args.min_track_len})
+        cfg = {"min_track_len": args.min_track_len}
+        if args.size:
+            cfg["frame_size"] = tuple(int(v) for v in args.size.lower().split("x"))
+        res = check_tracks(load_mot(args.file), cfg)
         _write(args.out, res, tracks_markdown(res, args.file))
         return 0
     if args.cmd == "cuboids":

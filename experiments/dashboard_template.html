@@ -143,7 +143,10 @@
         <h3>Auto-tracks on a street video</h3>
         <p class="sub">OpenCV vtest.avi, people tracked by YOLO11n + ByteTrack</p>
         <table id="trk"></table>
-        <p class="note">No ground truth for this video, so the share of flags that are real errors is unmeasured. The two cases checked by eye were both occlusion errors.</p>
+        <p class="note">This video has no ground truth; the two cases checked by eye were both occlusion errors. Measured on sequences that do have it:</p>
+        <h3 style="margin-top:14px">Flags vs ground truth, TUD-Campus + TUD-Stadtmitte</h3>
+        <p class="sub" id="tgt-sub"></p>
+        <table id="tgt"></table>
         <figure style="margin-top:12px"><img src="img/flagged_examples.jpg" alt="Video frames around two flagged tracks" loading="lazy">
           <figcaption>Flagged tracks in red: one box around two people after a 19-frame gap; a box that grows when people overlap.</figcaption></figure>
       </div>
@@ -318,6 +321,15 @@ document.getElementById('pre-lead').textContent =
     ['flags', t.issues], ['tracks with a flag', `${t.tracks_with_issues} of ${t.tracks}`],
     ['gaps / short tracks / size jumps', `${by.gap || 0} / ${by.short_track || 0} / ${by.size_jump || 0}`],
   ].map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+})();
+
+/* tracking vs ground truth */
+(function () {
+  const g = D.tracking_gt, pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+  document.getElementById('tgt-sub').textContent = `${g.frames} frames, one tracker's output; confirmed = a real error on the same track within 3 frames`;
+  document.getElementById('tgt').innerHTML = `<tr><th>checks</th><th class="n">flags</th><th class="n">confirmed</th><th class="n">real errors flagged</th></tr>` +
+    [['gaps, jumps, short tracks…', g.basic_checks], ['+ track starts/ends mid-image', g.with_mid_image]].map(([n, x]) =>
+      `<tr><td>${n}</td><td class="n">${x.flags}</td><td class="n">${x.flags ? x.confirmed + ' (' + pct(x.confirmed, x.flags) + ')' : '–'}</td><td class="n">${x.errors_caught} of ${x.errors}</td></tr>`).join('');
 })();
 
 /* kitti table */

@@ -37,7 +37,9 @@ pip install "labelqc[viz,lidar] @ git+https://github.com/vuthevinh2125/labelqc" 
 **`tracks`**: checks tracking labels (MOT-style CSV `frame,id,x,y,w,h[,conf,class]`):
 `gap` (track missing for more than 1 frame), `short_track` (under 5 frames), `jump`
 (center moves more than one box size between frames), `size_jump` (area changes ×2.5),
-`class_flip`, `duplicate_id_in_frame`, and `duplicate_track` (two ids on the same object).
+`class_flip`, `duplicate_id_in_frame`, `duplicate_track` (two ids on the same object), and
+with `--size WxH` also `mid_image_start` / `mid_image_end` (a track that begins or ends away
+from the image edges, which often marks an id switch or a broken track).
 
 **`cuboids`**: checks KITTI 3D labels (needs numpy): `implausible_size` per class,
 `box_2d_3d_mismatch` (projected cuboid vs the 2D box, IoU < 0.7), `empty_cuboid` (no
@@ -68,7 +70,7 @@ labelqc check annotations.json --images images/ --viz flagged/   # draw flagged 
 labelqc agree annotator_a.json annotator_b.json --iou 0.5 --out agreement
 labelqc polygons images/ labels/ --names classes.txt
 labelqc suspects labels.json predictions.json      # rank likely label errors
-labelqc tracks tracks.csv
+labelqc tracks tracks.csv --size 640x480
 labelqc cuboids kitti/training
 ```
 
@@ -184,8 +186,33 @@ Issues: 39 gaps (2 to 19 missing frames), 4 short tracks, 1 size jump. Two flagg
 checked by eye ([`flagged_examples.jpg`](experiments/results_tracking/flagged_examples.jpg)):
 track 31 comes back after a 19-frame gap with one box around two people walking together,
 and track 15's box grows ×2.5 when two people overlap. Both are occlusion problems a
-reviewer would need to fix. There is no ground truth for this video, so the share of
-flags that are real errors was not measured.
+reviewer would need to fix. This video has no ground truth; see the next section for a
+measurement on sequences that do.
+
+## Real-data experiment: tracking flags checked against ground truth
+
+`experiments/tracking_vs_groundtruth.py` uses the two MOT15 sequences bundled with
+[py-motmetrics](https://github.com/cheind/py-motmetrics/tree/develop/motmetrics/data)
+(TUD-Campus, 71 frames; TUD-Stadtmitte, 179 frames), each with human ground-truth tracks and
+one tracker's output. Tracker output is matched to ground truth (IoU ≥ 0.5, CLEAR MOT-style)
+to find the real errors: id switches, tracks hopping between people, broken tracks. A flag
+counts as confirmed if a real error hits the same track within 3 frames.
+
+| checks on the tracker output | flags | confirmed | id switches, hops and breaks with a flag nearby |
+|---|---|---|---|
+| gaps, jumps, size jumps, short tracks … | 0 | – | 0 of 35 |
+| + mid-image start / end | 23 | 17 (74%) | 17 of 35 (49%) |
+
+- The basic checks found nothing: this tracker never leaves gaps; it starts a new id instead.
+  That is why the mid-image check was added: a person does not appear from nowhere in the
+  middle of the frame, so a track that starts or ends there is suspicious.
+- For comparison, track starts and ends at the image edge (not flagged) were near a real
+  error 5 times out of 11 (45%), so the check sharpens the signal but is not proof.
+- On the human ground truth the same checks raised 2 flags (both mid-image), so they rarely
+  fire on clean labels. Loading these files also exposed a bug, now fixed: MOT15 files keep
+  3D world coordinates where newer files keep the class, which made every ground-truth track
+  look like it changed class.
+- Two short sequences and one tracker: a first measurement, not a general one.
 
 ## Real-data experiment: 3D cuboid checks (KITTI)
 
@@ -272,7 +299,7 @@ python -m pytest -q
 The tests check IoU and matching, that every injected error is detected, that a clean
 file has no annotation errors, that a noisier annotator scores lower against gold, YOLO
 conversion, aligning Label Studio exports by file name, tracking checks, cuboid
-geometry, label-error flags and polygon checks. GitHub Actions runs them on Python 3.10, 3.12 and 3.13.
+geometry, label-error flags, polygon checks, track matching and MOT15 loading. GitHub Actions runs them on Python 3.10, 3.12 and 3.13.
 
 ## Roadmap
 
@@ -285,4 +312,4 @@ geometry, label-error flags and polygon checks. GitHub Actions runs them on Pyth
 - [x] Active learning experiment
 - [x] Rank likely label errors with a model, reviewed on two real datasets
 - [x] Polygon checks, run on real COCO polygons
-- [ ] Tracking checks against human ground truth (e.g. MOT17)
+- [x] Tracking flags checked against human ground truth (two MOT15 sequences)

@@ -41,6 +41,13 @@ def load():
                        "empty_classes": sum(1 for v in chk["class_counts"].values() if v == 0)}
     d["al"] = [json.loads(l) for l in open(os.path.join(EXP, "results_al", "rounds.jsonl"))]
     d["tracking"] = json.load(open(os.path.join(EXP, "results_tracking", "tracking_check.json")))["summary"]
+    g = json.load(open(os.path.join(EXP, "results_tracking_gt", "tracking_vs_gt.json")))
+    d["tracking_gt"] = {}
+    for name in ("basic_checks", "with_mid_image"):
+        d["tracking_gt"][name] = {k: sum(seq[name][k] for seq in g.values())
+                                  for k in ("flags", "confirmed", "errors_caught", "errors")}
+    d["tracking_gt"]["gt_flags"] = sum(seq["flags_on_ground_truth"]["flags"] for seq in g.values())
+    d["tracking_gt"]["frames"] = sum(seq["frames"] for seq in g.values())
     k = json.load(open(os.path.join(EXP, "results_kitti", "kitti_check.json")))
     d["kitti"] = {"stats": k["clean"]["stats"], "clean_issues": len(k["clean"]["issues"]),
                   "injected": k["injected"]["issues"]}

@@ -193,3 +193,29 @@ def test_polygon_checks_and_bridge_split():
     parts = split_parts(merged)
     assert sorted(len(p) for p in parts) == [4, 4]
     assert check_polygon(merged, 200, 200) == []
+
+
+def test_track_matching_finds_switches_and_mid_image_flags():
+    from labelqc.trackeval import flag_hits, match
+    from labelqc.tracking import check_tracks
+    gt, hyp = [], []
+    for f in range(1, 21):                       # one person walks across the middle
+        b = [100 + 10 * f, 200, 40, 100]
+        gt.append({"frame": f, "id": 1, "bbox": b})
+        hyp.append({"frame": f, "id": 7 if f <= 10 else 8, "bbox": b})   # tracker switches id at frame 11
+    ev = match(gt, hyp)
+    assert [e["type"] for e in ev] == ["id_switch"]
+    assert ev[0]["frame"] == 11 and ev[0]["track"] == 8 and ev[0]["old_track"] == 7
+    flags = check_tracks(hyp, {"frame_size": (640, 480)})["issues"]
+    kinds = {(f["type"], f["track_id"]) for f in flags}
+    assert ("mid_image_end", 7) in kinds and ("mid_image_start", 8) in kinds
+    assert all(h["confirmed_by"] == ["id_switch"] for h in flag_hits(flags, ev))
+
+
+def test_mot15_world_columns_are_not_a_class(tmp_path):
+    from labelqc.tracking import check_tracks, load_mot
+    p = tmp_path / "gt.txt"
+    p.write_text("".join(f"{f},1,10,10,20,40,1,{f * 0.1:.2f},{f * 0.2:.2f},0\n" for f in range(1, 8)))
+    rows = load_mot(str(p))
+    assert all("cls" not in r for r in rows)
+    assert check_tracks(rows)["issues"] == []

@@ -3,6 +3,8 @@
 Input is MOTChallenge-style CSV, one row per box:
     frame, track_id, x, y, w, h[, conf[, class[, visibility]]]
 Frames are integers; boxes are in pixels. Class may be a number or a name.
+MOT15 files have 10 columns where columns 8-10 are 3D world coordinates, not a
+class; those are detected by their column count and the class is ignored.
 """
 import csv
 from collections import Counter, defaultdict
@@ -16,22 +18,26 @@ DEFAULTS = {
     "size_ratio": 2.5,      # area grows or shrinks by more than this between frames
     "dup_iou": 0.8,         # two tracks this overlapped ...
     "dup_frames": 3,        # ... for at least this many frames are a duplicate pair
+    "frame_size": None,     # (width, height): turns on mid_image_start / mid_image_end
+    "edge_margin": 0.05,    # share of width/height counted as "at the edge"
 }
 
 
 def load_mot(path):
     rows = []
     with open(path, newline="", encoding="utf-8") as f:
-        for r in csv.reader(f):
-            if not r or r[0].startswith("#"):
-                continue
-            row = {"frame": int(float(r[0])), "id": int(float(r[1])),
-                   "bbox": [float(v) for v in r[2:6]]}
-            if len(r) > 6 and r[6] != "":
-                row["conf"] = float(r[6])
-            if len(r) > 7 and r[7] != "":
-                row["cls"] = r[7]
-            rows.append(row)
+        lines = [r for r in csv.reader(f) if r and not r[0].startswith("#")]
+    mot15 = bool(lines) and all(len(r) == 10 for r in lines)
+    for r in lines:
+        if mot15:
+            r = r[:7]
+        row = {"frame": int(float(r[0])), "id": int(float(r[1])),
+               "bbox": [float(v) for v in r[2:6]]}
+        if len(r) > 6 and r[6] != "":
+            row["conf"] = float(r[6])
+        if len(r) > 7 and r[7] != "":
+            row["cls"] = r[7]
+        rows.append(row)
     return rows
 
 
@@ -92,6 +98,24 @@ def check_tracks(rows, cfg=None):
             a0, a1 = prev["bbox"][2] * prev["bbox"][3], cur["bbox"][2] * cur["bbox"][3]
             if min(a0, a1) > 0 and max(a0, a1) / min(a0, a1) > cfg["size_ratio"]:
                 add("size_jump", tid, cur["frame"], f"area ×{max(a0, a1) / min(a0, a1):.1f}")
+
+    # a track that starts or ends away from the image edges, and not at the first or
+    # last frame, often means an id switch or a broken track (people don't appear
+    # from nowhere), unless something hides them there
+    if cfg["frame_size"]:
+        W, H = cfg["frame_size"]
+        first = min(r["frame"] for r in rows)
+        last = max(r["frame"] for r in rows)
+        mx, my = cfg["edge_margin"] * W, cfg["edge_margin"] * H
+
+        def inside(b):
+            return b[0] > mx and b[1] > my and b[0] + b[2] < W - mx and b[1] + b[3] < H - my
+
+        for tid, rs in tracks.items():
+            if rs[0]["frame"] > first and inside(rs[0]["bbox"]):
+                add("mid_image_start", tid, rs[0]["frame"], "track starts away from the image edges")
+            if rs[-1]["frame"] < last and inside(rs[-1]["bbox"]):
+                add("mid_image_end", tid, rs[-1]["frame"], "track ends away from the image edges")
 
     # two different tracks covering the same object
     by_frame = defaultdict(list)

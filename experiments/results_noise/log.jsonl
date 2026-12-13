@@ -1,0 +1,8 @@
+{"step": "impact", "labels": "clean", "map50": 0.9799, "map50_95": 0.7688, "boxes": 4704, "minutes": 8.8, "injected": 0}
+{"step": "impact", "labels": "drop20", "map50": 0.9732, "map50_95": 0.7593, "boxes": 3769, "minutes": 8.7, "injected": 935}
+{"step": "impact", "labels": "drop40", "map50": 0.9696, "map50_95": 0.7473, "boxes": 2861, "minutes": 8.9, "injected": 1843}
+{"step": "impact", "labels": "shift30", "map50": 0.973, "map50_95": 0.7494, "boxes": 4704, "minutes": 9.0, "injected": 1377}
+{"step": "detect", "labels": "drop20", "flags": 826, "correct": 780, "errors": 935, "errors_found": 780, "precision": 0.944, "recall": 0.834, "top_k": {"25": 0.96, "50": 0.96, "100": 0.98, "200": 0.975}}
+{"step": "detect", "labels": "shift30", "flags": 1152, "correct": 1053, "errors": 1377, "errors_found": 1053, "precision": 0.914, "recall": 0.765, "top_k": {"25": 0.84, "50": 0.88, "100": 0.91, "200": 0.94}}
+{"step": "repair", "labels": "drop20_repaired", "map50": 0.9696, "map50_95": 0.7541, "boxes": 4549, "minutes": 9.0, "flags_reviewed": 826, "boxes_added": 780}
+{"step": "seed_check", "labels": "clean", "seed": 1, "map50": 0.9823, "map50_95": 0.7815}

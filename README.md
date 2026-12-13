@@ -150,6 +150,47 @@ Reproduce: `pip install ultralytics`, download
 - A flag is a reason to look, not proof of an error: two of the four tiny boxes are a 2 px
   knife and a 2 px tennis ball in the distance ([`flagged_tiny_boxes.jpg`](experiments/results/flagged_tiny_boxes.jpg)).
 
+## Real-data experiment: label noise with known answers
+
+`experiments/label_noise.py` damages the medical-pills training labels on purpose (fixed
+seed), so every error is known: **drop20 / drop40** delete 20% / 40% of the boxes,
+**shift30** moves 30% of the boxes by 30% of their size and resizes them by up to ±20%.
+YOLO11n is fine-tuned on each version (15 epochs, 320 px, CPU) and scored on the untouched
+validation labels. Then labelqc's `suspects`, with 2-fold cross-validation, looks for the
+injected errors, so its precision and recall are exact rather than judged by eye.
+
+**1. How much the errors hurt** (mAP on 112 clean validation images)
+
+| training labels | boxes | mAP50 | mAP50-95 |
+|---|---|---|---|
+| clean | 4,704 | 0.980 | 0.769 |
+| clean, second training seed | 4,704 | 0.982 | 0.782 |
+| drop20 | 3,769 | 0.973 | 0.759 |
+| drop40 | 2,861 | 0.970 | 0.747 |
+| shift30 | 4,704 | 0.973 | 0.749 |
+
+The same clean labels trained twice differ by 0.013 mAP50-95. drop20 (0.010 below the first
+clean run) is within that spread; drop40 and shift30 are below both clean runs, by 0.019 to
+0.034. So the damage is real but small: on this easy one-class dataset the model tolerates
+these noise levels well, and one run per setting is not enough to rank them precisely.
+
+**2. How many injected errors labelqc finds**
+
+| noise | injected errors | flags | correct flags | precision | recall | precision of top 100 |
+|---|---|---|---|---|---|---|
+| drop20 (`missing_label` flags) | 935 deleted boxes | 826 | 780 | 94.4% | 83.4% | 98% |
+| shift30 (`loose_box` + `spurious_label`) | 1,377 moved boxes | 1,152 | 1,053 | 91.4% | 76.5% | 91% |
+
+A flag counts once per error: a missing_label flag is correct if it overlaps a deleted box
+at IoU ≥ 0.5, a box flag is correct if it sits on a moved box. Compare the earlier reviews
+by eye on real data: there the true errors are unknown; here the answer key is exact.
+
+**3. Repair.** A simulated reviewer went through the 826 missing-label flags on drop20 and
+accepted the 780 correct ones, adding the model's box. Retrained, the model scored mAP50-95
+0.754 (drop20: 0.759): no measurable gain, which fits step 1: deleting 20% of the boxes cost
+less than the run-to-run spread to begin with. The finding that carries over is
+step 2: the flags are precise enough that a reviewer's time is well spent on them.
+
 ## Real-data experiment: segmentation polygons (COCO128-seg)
 
 `experiments/check_polygons.py` runs `polygons` on the 929 human polygons of
@@ -311,5 +352,6 @@ geometry, label-error flags, polygon checks, track matching and MOT15 loading. G
 - [x] 3D cuboid checks, run on real KITTI frames
 - [x] Active learning experiment
 - [x] Rank likely label errors with a model, reviewed on two real datasets
+- [x] Label noise with known answers: impact on the model, detection precision/recall, repair
 - [x] Polygon checks, run on real COCO polygons
 - [x] Tracking flags checked against human ground truth (two MOT15 sequences)

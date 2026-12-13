@@ -48,6 +48,7 @@ def load():
                                   for k in ("flags", "confirmed", "errors_caught", "errors")}
     d["tracking_gt"]["gt_flags"] = sum(seq["flags_on_ground_truth"]["flags"] for seq in g.values())
     d["tracking_gt"]["frames"] = sum(seq["frames"] for seq in g.values())
+    d["noise"] = [json.loads(l) for l in open(os.path.join(EXP, "results_noise", "log.jsonl"))]
     k = json.load(open(os.path.join(EXP, "results_kitti", "kitti_check.json")))
     d["kitti"] = {"stats": k["clean"]["stats"], "clean_issues": len(k["clean"]["issues"]),
                   "injected": k["injected"]["issues"]}

@@ -136,6 +136,26 @@
   </section>
 
   <section>
+    <div class="kicker">Known answers · damaged labels</div>
+    <h2>With the answer key known, flags are over 90% precise</h2>
+    <p class="lead" id="noise-lead"></p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Injected errors found by labelqc</h3>
+        <p class="sub">medical-pills training labels damaged on purpose; 2-fold cross-validation</p>
+        <table id="noise-det"></table>
+        <p class="note" id="noise-det-note"></p>
+      </div>
+      <div class="card">
+        <h3>What the damage did to the model</h3>
+        <p class="sub">YOLO11n, mAP50-95 on clean validation labels</p>
+        <table id="noise-imp"></table>
+        <p class="note">Two runs on the same clean labels differ by 0.013. Only 40% deleted and 30% moved fall below both clean runs, so the damage is real but small on this easy dataset, and adding the found boxes back made no measurable difference.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="kicker">Video and 3D</div>
     <h2>Track and cuboid checks on real footage and LiDAR</h2>
     <div class="grid2">
@@ -321,6 +341,28 @@ document.getElementById('pre-lead').textContent =
     ['flags', t.issues], ['tracks with a flag', `${t.tracks_with_issues} of ${t.tracks}`],
     ['gaps / short tracks / size jumps', `${by.gap || 0} / ${by.short_track || 0} / ${by.size_jump || 0}`],
   ].map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+})();
+
+/* label noise */
+(function () {
+  const L = D.noise, imp = L.filter(r => r.step === 'impact'), det = L.filter(r => r.step === 'detect');
+  const seed = L.find(r => r.step === 'seed_check'), rep = L.find(r => r.step === 'repair');
+  const pc = v => (v * 100).toFixed(1) + '%';
+  const d20 = det.find(r => r.labels === 'drop20');
+  document.getElementById('noise-lead').textContent =
+    `Because every injected error is known, precision and recall here are exact. On labels with 20% of boxes deleted, ` +
+    `${pc(d20.precision)} of missing-label flags were right and they found ${pc(d20.recall)} of the deleted boxes.`;
+  document.getElementById('noise-det-note').textContent =
+    'A flag is right if it overlaps a deleted box (IoU ≥ 0.5) or sits on a moved box; each error counts once. Working down the list, the top 100 flags were ' +
+    det.map(r => Math.round(r.top_k['100'] * 100) + '%').join(' and ') + ' right.';
+  const name = { drop20: '20% of boxes deleted', shift30: '30% of boxes moved', drop40: '40% of boxes deleted', clean: 'clean' };
+  document.getElementById('noise-det').innerHTML = `<tr><th>damage</th><th class="n">errors</th><th class="n">flags</th><th class="n">precision</th><th class="n">recall</th></tr>` +
+    det.map(r => `<tr><td>${name[r.labels]}</td><td class="n">${r.errors.toLocaleString()}</td><td class="n">${r.flags.toLocaleString()}</td><td class="n">${pc(r.precision)}</td><td class="n">${pc(r.recall)}</td></tr>`).join('');
+  const rows = [['clean', imp.find(r => r.labels === 'clean').map50_95], ['clean, second seed', seed.map50_95]]
+    .concat(imp.filter(r => r.labels !== 'clean').map(r => [name[r.labels], r.map50_95]))
+    .concat([[`20% deleted, then ${rep.boxes_added} found boxes added back`, rep.map50_95]]);
+  document.getElementById('noise-imp').innerHTML = `<tr><th>training labels</th><th class="n">mAP50-95</th></tr>` +
+    rows.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b.toFixed(3)}</td></tr>`).join('');
 })();
 
 /* tracking vs ground truth */

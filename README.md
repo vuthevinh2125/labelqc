@@ -6,6 +6,9 @@ Quality checks for labeled data: 2D boxes (COCO), segmentation polygons, video t
 (MOT) and 3D cuboids (KITTI), plus agreement between annotators and experiments on model-assisted labeling.
 The core needs only Python 3.10+; numpy, OpenCV and Ultralytics are optional extras.
 
+**Results dashboard:** [vuthevinh2125.github.io/labelqc](https://vuthevinh2125.github.io/labelqc/)
+(built from `experiments/` by `python experiments/build_dashboard.py`).
+
 Built as a personal practice project alongside data-labeling training: it automates
 the QC steps of a labeling workflow (error checks, gold-set comparison,
 inter-annotator agreement) and tests where a model can save labeling work.

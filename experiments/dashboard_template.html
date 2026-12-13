@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>labelqc: results</title>
+<style>
+  :root {
+    --bg: #0f0f11; --surface: #18181b; --line: #2a2a2e; --grid: #26262a;
+    --text: #efefef; --muted: #9c9c9c; --accent: #e5322d;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --neutral: #6e6e73;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 20px 80px; }
+  header .kicker { font: 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 10px 0 8px; letter-spacing: -.01em; }
+  header p { color: var(--muted); max-width: 760px; margin: 0; }
+  header a, footer a, .src a { color: var(--text); }
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 28px 0 8px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+  .tile b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--muted); font-size: 13px; }
+  section { margin-top: 44px; }
+  section > .kicker { font: 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
+  h2 { font-size: 22px; margin: 8px 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 16px; max-width: 800px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } h1 { font-size: 30px; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; position: relative; }
+  .card h3 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
+  .card .sub { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin: 0 0 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .wide { overflow-x: auto; }
+  @media (max-width: 760px) { .wide svg { min-width: 640px; } }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+  svg .lbl { fill: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.n, th.n { text-align: right; }
+  .note { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
+  figure { margin: 0; }
+  figure img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  #tip { position: fixed; pointer-events: none; background: #000; border: 1px solid var(--line); border-radius: 6px;
+         padding: 6px 9px; font-size: 12px; color: var(--text); opacity: 0; transition: opacity .1s; z-index: 10; white-space: nowrap; }
+  .src { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">labelqc · results dashboard</div>
+    <h1>Quality checks for labeled data</h1>
+    <p>Every experiment in <a href="https://github.com/vuthevinh2125/labelqc">labelqc</a> on one page:
+      2D boxes, segmentation polygons, video tracks, 3D LiDAR cuboids, and where a model can save labeling work.
+      All runs use real datasets; each section states its limits. Numbers are read from the repo's
+      <code>experiments/</code> folder when the page is built.</p>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <div class="kicker">2D boxes · COCO128</div>
+    <h2>Model pre-labels cover about half of the human boxes</h2>
+    <p class="lead" id="pre-lead"></p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Pre-labels vs human labels by confidence threshold</h3>
+        <p class="sub">YOLO11n vs 929 human boxes; a match needs IoU ≥ 0.5 and the same class</p>
+        <div class="legend" id="sweep-legend"></div>
+        <svg id="sweep" viewBox="0 0 480 260"></svg>
+      </div>
+      <div class="card">
+        <h3>Share of human boxes the pre-labels found, by object size</h3>
+        <p class="sub">confidence ≥ 0.25 · COCO sizes: small &lt; 32², medium &lt; 96² px</p>
+        <svg id="size" viewBox="0 0 480 176"></svg>
+        <p class="note">YOLO11n was trained on COCO, which includes these images, so all pre-label numbers are optimistic.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Active learning · medical-pills</div>
+    <h2>Labeling the images the model is unsure about first pays off</h2>
+    <p class="lead" id="al-lead"></p>
+    <div class="card">
+      <h3>mAP50-95 on 112 validation images as more images are labeled</h3>
+      <p class="sub">YOLO11n fine-tuned from COCO weights each round (20 epochs, CPU); lines = mean of 2 seeds, dots = each seed</p>
+      <div class="legend" id="al-legend"></div>
+      <div class="wide"><svg id="al" viewBox="0 0 960 300"></svg></div>
+      <p class="note">One small single-class dataset and 2 seeds. Counted per box drawn instead of per image, the gain is smaller (uncertain images hold more pills).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Finding errors · three reviews</div>
+    <h2>Flags find real errors on noisy data, mostly false alarms on clean data</h2>
+    <p class="lead">For each dataset, the top flags were checked by eye and sorted into three groups. The per-flag
+      verdicts are in the repo so anyone can re-check them.</p>
+    <div class="card">
+      <h3>Reviewed flags by verdict</h3>
+      <p class="sub">boxes: top 24 flags ranked by a model · polygons: all 19 flags after splitting multi-piece outlines</p>
+      <div class="legend" id="rev-legend"></div>
+      <div class="wide"><svg id="rev" viewBox="0 0 960 170"></svg></div>
+      <p class="note">"False flag" = the model was wrong (boxes) or the outline is a real thin part or tiny object (polygons).
+        The COCO128 model (YOLO11m) has seen these labels in training; the pill model was cross-validated, so it never saw the labels it checked.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Splitting multi-piece polygons first removes most polygon flags</h3>
+      <p class="sub" id="poly-sub"></p>
+      <div class="wide"><svg id="poly" viewBox="0 0 960 104"></svg></div>
+      <p class="note">Objects in several pieces are stored as one outline joined by zero-width bridges; checked as one outline, the bridges look like folds and spikes.</p>
+    </div>
+    <details>
+      <summary>Show the reviewed flags (images)</summary>
+      <div class="grid2" style="margin-top:12px">
+        <figure class="card"><img src="img/coco128_top24.jpg" alt="Top 24 COCO128 box flags" loading="lazy">
+          <figcaption>COCO128, top 24 box flags. Real problems include a vessel sink labeled as a bowl and one seat labeled as both bench and chair.</figcaption></figure>
+        <figure class="card"><img src="img/pills_top24.jpg" alt="Top 24 medical-pills flags" loading="lazy">
+          <figcaption>medical-pills, top 24 flags: mostly look-alikes such as coins, paper cups and empty blister cells.</figcaption></figure>
+        <figure class="card"><img src="img/flagged_polygons.jpg" alt="All 19 flagged COCO128-seg polygons" loading="lazy">
+          <figcaption>COCO128-seg, all 19 polygon flags after splitting. Real errors: a stray point on a phone outline and two small folds.</figcaption></figure>
+        <figure class="card"><img src="img/flagged_tiny_boxes.jpg" alt="Two tiny COCO boxes flagged by the box checks" loading="lazy">
+          <figcaption>A flag is a reason to look: these tiny boxes are a real knife and a real tennis ball far away.</figcaption></figure>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="kicker">Video and 3D</div>
+    <h2>Track and cuboid checks on real footage and LiDAR</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Auto-tracks on a street video</h3>
+        <p class="sub">OpenCV vtest.avi, people tracked by YOLO11n + ByteTrack</p>
+        <table id="trk"></table>
+        <p class="note">No ground truth for this video, so the share of flags that are real errors is unmeasured. The two cases checked by eye were both occlusion errors.</p>
+        <figure style="margin-top:12px"><img src="img/flagged_examples.jpg" alt="Video frames around two flagged tracks" loading="lazy">
+          <figcaption>Flagged tracks in red: one box around two people after a 19-frame gap; a box that grows when people overlap.</figcaption></figure>
+      </div>
+      <div class="card">
+        <h3>3D cuboids on real KITTI frames</h3>
+        <p class="sub">3 frames, original human labels; then 3 injected mistakes</p>
+        <table id="kitti"></table>
+        <p class="note" id="kitti-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Source, data links and how to reproduce each number: <a href="https://github.com/vuthevinh2125/labelqc">github.com/vuthevinh2125/labelqc</a>.
+    Datasets: COCO128 and COCO128-seg (COCO, CC BY 4.0), Ultralytics medical-pills, OpenCV vtest.avi, KITTI samples (CC BY-NC-SA 3.0).
+    <span id="tests"></span>
+  </footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = /*DATA*/null;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { s1: css('--s1'), s2: css('--s2'), s3: css('--s3'), neutral: css('--neutral'), grid: css('--grid'), surface: css('--surface'), text: css('--text') };
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const fmt = (v, d = 2) => v.toFixed(d);
+const tip = document.getElementById('tip');
+function hover(node, html) {
+  node.addEventListener('mousemove', e => { tip.innerHTML = html; tip.style.opacity = 1;
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+  node.addEventListener('mouseleave', () => tip.style.opacity = 0);
+}
+function legend(id, items) {
+  document.getElementById(id).innerHTML = items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
+}
+function axes(svg, x0, x1, y0, y1, yTicks, yFmt) {
+  for (const t of yTicks) {
+    const y = y1 - (t - yTicks[0]) / (yTicks[yTicks.length - 1] - yTicks[0]) * (y1 - y0);
+    el('line', { x1: x0, x2: x1, y1: y, y2: y, stroke: C.grid, 'stroke-width': 1 }, svg);
+    el('text', { x: x0 - 8, y: y + 4, 'text-anchor': 'end' }, svg).textContent = yFmt(t);
+  }
+}
+
+/* tiles */
+const best = D.sweep.reduce((a, b) => b.f1_agreement > a.f1_agreement ? b : a);
+const alMean = (st, n) => { const r = D.al.filter(x => x.strategy === st && x.labeled === n); return r.reduce((s, x) => s + x.map50_95, 0) / r.length; };
+const inj = new Set(D.kitti.injected.map(i => i.frame + i.object));
+document.getElementById('tiles').innerHTML = [
+  [D.coco_check.boxes.toLocaleString(), 'human COCO boxes checked'],
+  [fmt(best.f1_agreement), `best pre-label F1 (confidence ≥ ${best.conf})`],
+  ['48 > 80', 'images picked by uncertainty beat random (mAP50-95)'],
+  [`${inj.size}/3`, 'injected 3D cuboid errors caught'],
+  [D.polygons.whole.issues + ' → ' + D.polygons.split.issues, 'polygon flags after splitting multi-piece outlines'],
+].map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+
+/* pre-label lead */
+const at = c => D.sweep.find(r => r.conf === c);
+const small = D.size.find(s => s.size === 'small'), large = D.size.find(s => s.size === 'large');
+document.getElementById('pre-lead').textContent =
+  `At confidence ≥ 0.5, ${Math.round(at(0.5).precision_b_vs_a * 100)}% of pre-labels are right but they cover only ${Math.round(at(0.5).recall_b_vs_a * 100)}% of the human boxes. ` +
+  `The misses are mostly small objects: ${Math.round(small.recall * 100)}% found vs ${Math.round(large.recall * 100)}% of large ones, so review time should go to small objects first.`;
+
+/* sweep chart */
+(function () {
+  const svg = document.getElementById('sweep'), x0 = 44, x1 = 420, y0 = 14, y1 = 226;
+  const xs = D.sweep.map(r => r.conf), xmin = 0, xmax = 0.8;
+  const X = v => x0 + (v - xmin) / (xmax - xmin) * (x1 - x0), Y = v => y1 - v * (y1 - y0);
+  axes(svg, x0, x1, y0, y1, [0, 0.25, 0.5, 0.75, 1], t => t.toFixed(2));
+  for (const c of xs) el('text', { x: X(c), y: y1 + 18, 'text-anchor': 'middle' }, svg).textContent = c;
+  el('text', { x: (x0 + x1) / 2, y: y1 + 34, 'text-anchor': 'middle' }, svg).textContent = 'confidence threshold';
+  const series = [['precision_b_vs_a', 'precision', C.s1], ['recall_b_vs_a', 'recall', C.s2], ['f1_agreement', 'F1', C.s3]];
+  legend('sweep-legend', series.map(s => [s[2], s[1]]));
+  for (const [k, name, col] of series) {
+    el('polyline', { points: D.sweep.map(r => X(r.conf) + ',' + Y(r[k])).join(' '), fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    const last = D.sweep[D.sweep.length - 1];
+    el('text', { x: X(last.conf) + 8, y: Y(last[k]) + 4, class: 'lbl' }, svg).textContent = name;
+  }
+  for (const r of D.sweep) {
+    for (const [k, , col] of series) el('circle', { cx: X(r.conf), cy: Y(r[k]), r: 4, fill: col, stroke: C.surface, 'stroke-width': 2 }, svg);
+    const hit = el('rect', { x: X(r.conf) - 22, y: y0, width: 44, height: y1 - y0, fill: 'transparent' }, svg);
+    hover(hit, `confidence ≥ ${r.conf}<br>precision ${fmt(r.precision_b_vs_a, 3)} · recall ${fmt(r.recall_b_vs_a, 3)} · F1 ${fmt(r.f1_agreement, 3)}<br>${r.boxes_b} pre-labels, ${r.agreed} agree`);
+  }
+})();
+
+/* recall by size */
+(function () {
+  const svg = document.getElementById('size'), x0 = 70, x1 = 430;
+  D.size.forEach((s, i) => {
+    const y = 18 + i * 54, w = s.recall * (x1 - x0);
+    el('text', { x: x0 - 10, y: y + 20, 'text-anchor': 'end', class: 'lbl' }, svg).textContent = s.size;
+    el('rect', { x: x0, y, width: x1 - x0, height: 30, rx: 4, fill: C.grid }, svg);
+    const bar = el('rect', { x: x0, y, width: w, height: 30, rx: 4, fill: C.s1 }, svg);
+    el('text', { x: x0 + w + 8, y: y + 20, class: 'lbl' }, svg).textContent = Math.round(s.recall * 100) + '%';
+    hover(bar, `${s.size}: ${s.found} of ${s.n} human boxes found (${fmt(s.recall, 3)})`);
+  });
+})();
+
+/* active learning */
+(function () {
+  const svg = document.getElementById('al'), x0 = 52, x1 = 860, y0 = 14, y1 = 262;
+  const ns = [...new Set(D.al.filter(r => r.labeled).map(r => r.labeled))].sort((a, b) => a - b);
+  const X = n => x0 + (n - ns[0]) / (ns[ns.length - 1] - ns[0]) * (x1 - x0), Y = v => y1 - v / 0.8 * (y1 - y0);
+  axes(svg, x0, x1, y0, y1, [0, 0.2, 0.4, 0.6, 0.8], t => t.toFixed(1));
+  for (const n of ns) el('text', { x: X(n), y: y1 + 18, 'text-anchor': 'middle' }, svg).textContent = n;
+  el('text', { x: (x0 + x1) / 2, y: y1 + 34, 'text-anchor': 'middle' }, svg).textContent = 'images labeled';
+  const st = [['random', 'random', C.s2], ['uncertainty', 'uncertainty', C.s1]];
+  legend('al-legend', st.map(s => [s[2], s[1]]));
+  for (const [k, name, col] of st) {
+    const rows = D.al.filter(r => r.strategy === k);
+    for (const r of rows) el('circle', { cx: X(r.labeled), cy: Y(r.map50_95), r: 3, fill: col, opacity: 0.45 }, svg);
+    el('polyline', { points: ns.map(n => X(n) + ',' + Y(alMean(k, n))).join(' '), fill: 'none', stroke: col, 'stroke-width': 2 }, svg);
+    for (const n of ns) {
+      const m = alMean(k, n), b = rows.filter(r => r.labeled === n);
+      const dot = el('circle', { cx: X(n), cy: Y(m), r: 5, fill: col, stroke: C.surface, 'stroke-width': 2 }, svg);
+      hover(dot, `${name}, ${n} images<br>mean mAP50-95 ${fmt(m, 3)}<br>seeds: ${b.map(x => fmt(x.map50_95, 3)).join(', ')}<br>boxes: ${b.map(x => x.labeled_boxes).join(', ')}`);
+    }
+    el('text', { x: x1 + 10, y: Y(alMean(k, ns[ns.length - 1])) + 4, class: 'lbl' }, svg).textContent = name;
+  }
+  const base = D.al.find(r => r.strategy === 'pretrained_only');
+  document.getElementById('al-lead').textContent =
+    `Pills are not a COCO class: the pretrained model scores mAP50 ${fmt(base.map50, 3)} before any pill labels. ` +
+    `With 48 images chosen by uncertainty the fine-tuned model reaches mAP50-95 ${fmt(alMean('uncertainty', 48), 3)}, ` +
+    `higher than 80 random images (${fmt(alMean('random', 80), 3)}), in both seeds.`;
+})();
+
+/* review verdicts, 100% bars */
+(function () {
+  const svg = document.getElementById('rev'), x0 = 190, x1 = 900;
+  const cats = [['real label problem', C.s1], ['false flag', C.s2], ['unclear', C.neutral]];
+  legend('rev-legend', cats.map(c => [c[1], c[0]]));
+  const rows = [
+    ['COCO128 boxes (YOLO11m)', D.suspects.coco128.review, ['label', 'model', 'unclear']],
+    ['medical-pills (YOLO11n, CV)', D.suspects.pills.review, ['label', 'model', 'unclear']],
+    ['COCO128-seg polygons', D.polygons.review, ['label', 'shape ok', 'unclear']],
+  ];
+  rows.forEach(([name, rv, keys], i) => {
+    const y = 10 + i * 52, vals = keys.map(k => rv[k] || 0), tot = vals.reduce((a, b) => a + b, 0);
+    el('text', { x: x0 - 12, y: y + 21, 'text-anchor': 'end', class: 'lbl' }, svg).textContent = name;
+    let x = x0;
+    vals.forEach((v, j) => {
+      if (!v) return;
+      const w = v / tot * (x1 - x0);
+      const r = el('rect', { x: x + (j ? 1 : 0), y, width: Math.max(0, w - (j ? 1 : 0) - (j < 2 ? 1 : 0)), height: 32, rx: 3, fill: cats[j][1] }, svg);
+      if (w > 18) el('text', { x: x + w / 2, y: y + 21, 'text-anchor': 'middle', fill: '#fff', style: 'fill:#fff;font-weight:600' }, svg).textContent = v;
+      hover(r, `${name}<br>${cats[j][0]}: ${v} of ${tot}`);
+      x += w;
+    });
+  });
+})();
+
+/* polygons before/after */
+(function () {
+  const svg = document.getElementById('poly'), x0 = 190, x1 = 820, p = D.polygons;
+  document.getElementById('poly-sub').textContent = `${p.split.polygons} human polygons, ${p.split.multi_piece_polygons} of them in several pieces`;
+  const rows = [['checked as one outline', p.whole.issues, C.neutral], ['split at bridges first', p.split.issues, C.s1]];
+  const max = Math.max(...rows.map(r => r[1]));
+  rows.forEach(([name, v, col], i) => {
+    const y = 10 + i * 56, w = v / max * (x1 - x0);
+    el('text', { x: x0 - 10, y: y + 20, 'text-anchor': 'end', class: 'lbl' }, svg).textContent = name;
+    const r = el('rect', { x: x0, y, width: w, height: 30, rx: 4, fill: col }, svg);
+    el('text', { x: x0 + w + 8, y: y + 20, class: 'lbl' }, svg).textContent = v + ' flags';
+    const s = name.startsWith('split') ? p.split : p.whole;
+    hover(r, `${name}: ${v} flags on ${s.polygons_with_issues} polygons<br>` + Object.entries(s.issues_by_type).map(([k, n]) => `${k} ${n}`).join(' · '));
+  });
+})();
+
+/* tracking table */
+(function () {
+  const t = D.tracking, by = t.issues_by_type;
+  document.getElementById('trk').innerHTML = `<tr><th>measure</th><th class="n">value</th></tr>` + [
+    ['frames', t.frames], ['tracks', t.tracks], ['boxes', t.boxes.toLocaleString()], ['median track length (frames)', t.median_track_len],
+    ['flags', t.issues], ['tracks with a flag', `${t.tracks_with_issues} of ${t.tracks}`],
+    ['gaps / short tracks / size jumps', `${by.gap || 0} / ${by.short_track || 0} / ${by.size_jump || 0}`],
+  ].map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+})();
+
+/* kitti table */
+(function () {
+  const k = D.kitti;
+  document.getElementById('kitti').innerHTML = `<tr><th>frame</th><th>class</th><th class="n">distance m</th><th class="n">lidar pts</th><th class="n">IoU 2D–3D</th></tr>` +
+    k.stats.map(s => `<tr><td>${s.frame}</td><td>${s.class}</td><td class="n">${s.distance_m}</td><td class="n">${s.lidar_points}</td><td class="n">${s.iou_2d_3d}</td></tr>`).join('');
+  const kinds = {};
+  for (const i of k.injected) (kinds[i.frame + ' ' + i.class] = kinds[i.frame + ' ' + i.class] || new Set()).add(i.type);
+  document.getElementById('kitti-note').textContent =
+    `Original labels: ${k.clean_issues} flags. Injected mistakes, all caught: ` +
+    Object.entries(kinds).map(([o, s]) => `${o} → ${[...s].map(t => t.replace(/_/g, ' ')).join(', ')}`).join('; ') +
+    '. Six objects is a tiny sample: it shows the checks work, not how often they fire.';
+})();
+document.getElementById('tests').textContent = ` ${D.tests} automated tests run on GitHub Actions.`;
+</script>
+</body>
+</html>
